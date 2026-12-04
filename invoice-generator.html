@@ -1283,12 +1283,15 @@ function saveBusinessProfile() {
       branch: $('bkBranch').value, type: $('bkType').value, upi: $('bkUpi').value
     }
   };
+  if (idx >= 0 && profiles[idx].lastState) profile.lastState = profiles[idx].lastState;
   const extras = (logo ? ' + Logo' : '');
   if (idx >= 0) { profiles[idx] = profile; showToast('✓ Updated (Business + Bank' + extras + ')'); } else { profiles.unshift(profile); showToast('✓ Saved (Business + Bank' + extras + ')'); }
   
   if (profiles.length > 50) profiles = profiles.slice(0, 50);
   
+  state.bizId = profile.id;
   saveProfilesToLS(); renderProfiles();
+  scheduleAutosave();
 }
 
 function renderProfiles() {
@@ -1315,6 +1318,7 @@ function renderProfiles() {
 
 function loadBusinessProfile(id) {
   const p = profiles.find(x => x.id === id); if (!p) return;
+  sync(); saveActiveProfileState();
   const hasData = $('bName').value.trim() || $('bGstin').value.trim();
   const same = ($('bName').value.trim() === p.name) && ($('bGstin').value.trim() === p.gstin);
   if (hasData && !same && !confirm('Load "' + p.name + '" (Business + Bank + Logo)?')) return;
@@ -1342,6 +1346,7 @@ function loadBusinessProfile(id) {
   handleRegStatus();
   sync();
   const logoMsg = p.logo ? ' + Logo' : '';
+  applyProfileInvoice(p);
   showToast('✓ Loaded (Business + Bank' + logoMsg + ')', 'purple');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1350,6 +1355,7 @@ function deleteBusinessProfile(id) {
   const p = profiles.find(x => x.id === id); if (!p) return;
   if (!confirm('Delete "' + p.name + '"?')) return;
   profiles = profiles.filter(x => x.id !== id);
+  if (state.bizId === id) state.bizId = '';
   saveProfilesToLS(); renderProfiles(); showToast('🗑️ Deleted');
 }
 
@@ -2224,6 +2230,7 @@ function render() {
   }
 
   preview.innerHTML = html;
+  scheduleAutosave();
 }
 
 function changeTemplate() {
@@ -2320,7 +2327,37 @@ function scheduleAutosave() {
   autosaveTimer = setTimeout(autosaveNow, 500);
 }
 
+function saveActiveProfileState() {
+  if (!state.bizId) return;
+  const p = profiles.find(x => x.id === state.bizId);
+  if (!p) return;
+  const snap = JSON.parse(JSON.stringify(state));
+  snap.business = Object.assign({}, snap.business, { logo: '' });
+  const sig = JSON.stringify(snap);
+  if (JSON.stringify(p.lastState || null) === sig) return;
+  p.lastState = snap;
+  saveProfilesToLS();
+}
+
+function applyProfileInvoice(p) {
+  if (!p.lastState) {
+    state.bizId = p.id;
+    newInvoice();
+    return;
+  }
+  const ls = JSON.parse(JSON.stringify(p.lastState));
+  ls.business = JSON.parse(JSON.stringify(state.business));
+  ls.bank = JSON.parse(JSON.stringify(state.bank));
+  ls.bizId = p.id;
+  Object.assign(state, ls);
+  populateForm(state);
+  renderItems(); renderDetails();
+  sync();
+  renderHistory();
+}
+
 function autosaveNow() {
+  saveActiveProfileState();
   if (!hasInvoiceContent()) return;
   ensureInvoiceId();
   try { localStorage.setItem('invoiceState', JSON.stringify(state)); } catch (e) {}
