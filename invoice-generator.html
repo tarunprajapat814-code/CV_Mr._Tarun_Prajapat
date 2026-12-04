@@ -1606,7 +1606,10 @@ function buildBizInfoHTML(biz) {
   if (biz.email && biz.email.trim()) contact.push('<span class="icon">📧</span> ' + esc(biz.email));
   if (biz.phone && biz.phone.trim()) contact.push('<span class="icon">📞</span> ' + esc(biz.phone));
   if (biz.website && biz.website.trim()) contact.push('<span class="icon">🌐</span> ' + esc(biz.website));
-  if (contact.length) lines.push('<div class="biz-line">' + contact.join('<span class="sep">·</span>') + '</div>');
+  const mailWeb = contact.filter(c => c.indexOf('📞') === -1);
+  const phoneParts = contact.filter(c => c.indexOf('📞') !== -1);
+  if (mailWeb.length) lines.push('<div class="biz-line">' + mailWeb.join('<span class="sep">·</span>') + '</div>');
+  phoneParts.forEach(c => lines.push('<div class="biz-line">' + c + '</div>'));
   
   const taxLine1 = [];
   if (biz.gstin && biz.gstin.trim()) taxLine1.push('<strong>GSTIN:</strong> ' + esc(biz.gstin));
