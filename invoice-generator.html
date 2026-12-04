@@ -1438,6 +1438,8 @@ function addDetail() { state.details.push(''); renderDetails(); sync(); }
 function removeDetail(i) { if (state.details.length === 1) state.details[0] = ''; else state.details.splice(i, 1); renderDetails(); sync(); }
 
 function sync() {
+  const bg = ($('bGstin').value || '').trim().toUpperCase();
+  if (bg.length === 15) $('bPan').value = bg.substring(2, 12);
   state.docType = $('docTypeSelect').value;
   state.regStatus = $('regStatus').value;
   const existingLogo = sanitizeLogo((state.business && state.business.logo) || '');
