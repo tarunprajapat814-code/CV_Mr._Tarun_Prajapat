@@ -36,20 +36,17 @@
   .field label { display: block; font-size: 10.5px; font-weight: 700; color: #64748b; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
   .field input, .field textarea, .field select { width: 100%; padding: 8px 10px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 13px; background: #fff; transition: all 0.15s; }
   .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
-  .field input:read-only, .field input:disabled, .field select:disabled { background: #f8fafc; color: #64748b; cursor: not-allowed; }
+  .field input:read-only { background: #f8fafc; color: #64748b; cursor: not-allowed; }
   .field input.auto-filled { background: #ecfdf5; border-color: #10b981; }
   .field input[type="color"] { padding: 2px; height: 38px; cursor: pointer; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .item-row { display: grid; grid-template-columns: 1.8fr 0.9fr 0.6fr 0.6fr 0.9fr 0.7fr auto; gap: 5px; padding: 5px 0; align-items: center; min-width: 560px; }
+  .item-row { display: grid; grid-template-columns: 1.8fr 0.9fr 0.6fr 0.9fr 0.7fr auto; gap: 5px; padding: 5px 0; align-items: center; min-width: 480px; }
   .item-row input { padding: 6px 8px; font-size: 12px; border: 1.5px solid #e2e8f0; border-radius: 6px; width: 100%; }
   .item-row input:focus { outline: none; border-color: #3b82f6; }
   .item-label { font-size: 9.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.3px; }
   .items-scroll-wrap { position: relative; margin-bottom: 4px; }
   .items-scroll { overflow-x: auto; overflow-y: visible; padding-bottom: 8px; margin: 0 -4px; padding-left: 4px; padding-right: 4px; scrollbar-width: thin; scrollbar-color: #94a3b8 #f1f5f9; }
-  .items-scroll::-webkit-scrollbar { height: 8px; }
-  .items-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
-  .items-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
-  .items-inner { min-width: 560px; }
+  .items-inner { min-width: 480px; }
   .details-section { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e2e8f0; }
   .details-heading { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
   .detail-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 4px 0; align-items: center; }
@@ -67,9 +64,6 @@
   .history-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; background: #3b82f6; color: #fff; border-radius: 999px; font-size: 11px; font-weight: 700; margin-left: 6px; }
   .history-badge.purple { background: #8b5cf6; } .history-badge.saffron { background: #d97706; }
   .history-list { max-height: 280px; overflow-y: auto; padding: 4px; scrollbar-width: thin; scrollbar-color: #94a3b8 #f1f5f9; }
-  .history-list::-webkit-scrollbar { width: 8px; }
-  .history-list::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
-  .history-list::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
   .history-item { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s; }
   .history-item:hover { background: #eff6ff; border-color: #3b82f6; transform: translateX(2px); }
   .history-item.selected { background: #dbeafe; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
@@ -79,9 +73,12 @@
   .history-item .hi-client { font-size: 12px; color: #334155; font-weight: 500; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .history-item .hi-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .history-item .hi-amount { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13px; color: #059669; }
-  .history-item .hi-actions { display: flex; gap: 4px; }
   .history-item .hi-actions button { width: 26px; height: 26px; border-radius: 6px; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
   .history-item .hi-del { background: #fee2e2; color: #dc2626; }
+  .history-item .hi-doctype { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 1px 6px; border-radius: 999px; background: #e0e7ff; color: #3730a3; display: inline-block; margin-left: 4px; }
+  .history-item .hi-doctype.credit { background: #fee2e2; color: #991b1b; }
+  .history-item .hi-doctype.debit { background: #fef3c7; color: #92400e; }
+  .history-item .hi-doctype.proforma { background: #dbeafe; color: #1e40af; }
   .history-empty { text-align: center; padding: 24px 12px; color: #94a3b8; font-size: 12px; }
   .history-empty-icon { font-size: 32px; margin-bottom: 8px; opacity: 0.5; }
 
@@ -92,7 +89,6 @@
   .profile-item .pi-logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
   .profile-item .pi-name { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; color: #0f172a; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .profile-item .pi-del { width: 24px; height: 24px; border-radius: 6px; border: none; cursor: pointer; font-size: 12px; background: #fee2e2; color: #dc2626; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-  .profile-item .pi-del:hover { background: #fecaca; }
 
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: #059669; color: #fff; padding: 12px 22px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(5,150,105,0.35); z-index: 1000; transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; display: flex; align-items: center; gap: 8px; }
   .toast.show { transform: translateX(-50%) translateY(0); }
@@ -110,7 +106,7 @@
 
   .invoice-a4 { background: #fff; width: 210mm; min-height: 297mm; padding: 10mm 12mm; font-size: 11px; color: var(--text, #0f172a); box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin: 0 auto; position: relative; overflow: hidden; display: flex; flex-direction: column; }
   @media (max-width: 1024px) { .invoice-a4 { width: 100%; min-height: auto; padding: 16px; display: block; } }
-  
+
   .tpl { --accent: #1e3a8a; --accent-soft: #dbeafe; --accent-text: #fff; --text: #0f172a; --muted: #64748b; --line: #e2e8f0; }
   .tpl-classic { --accent: #1e3a8a; --accent-soft: #dbeafe; --accent-text: #fff; }
   .tpl-modern  { --accent: #0e7490; --accent-soft: #cffafe; --accent-text: #fff; }
@@ -132,26 +128,22 @@
   .inv-biz-info .biz-line { padding: 1px 0; }
   .inv-biz-info .biz-line strong { color: var(--text); font-weight: 700; }
   .inv-biz-info .biz-line .sep { color: var(--line); margin: 0 5px; }
-  .inv-biz-info .biz-line .icon { margin-right: 2px; }
   .inv-details-box { font-size: 10.5px; }
   .inv-details-title { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 12.5px; color: var(--text); text-align: right; margin-bottom: 4px; letter-spacing: 0.3px; }
   .inv-meta-row { display: flex; justify-content: flex-end; align-items: baseline; gap: 6px; padding: 1.5px 0; font-size: 10.5px; }
   .inv-meta-row > span:first-child { color: var(--muted); font-weight: 500; }
   .inv-meta-row > span:last-child { font-weight: 700; color: var(--text); min-width: 120px; text-align: right; }
   .inv-detail-row { text-align: right; padding: 1.5px 0; font-size: 10.5px; color: var(--text); }
-  .inv-detail-row .lbl { font-weight: 700; color: var(--text); }
-  .inv-detail-row .val { font-weight: 700; color: var(--text); }
-  .inv-gap { height: 5px; }
   .inv-top-right { text-align: right; font-size: 8.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; margin-bottom: 6px; }
   .inv-party-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
   .inv-party-name { font-size: 12.5px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
   .inv-party-info { font-size: 10px; color: var(--muted); line-height: 1.4; }
   .inv-table { width: 100%; border-collapse: collapse; margin: 10px 0; }
-  .inv-table th { background: var(--accent); color: var(--accent-text); padding: 8px 5px; font-size: 8px; text-align: left; text-transform: uppercase; letter-spacing: 0.2px; font-weight: 700; line-height: 1.25; word-break: break-word; }
+  .inv-table th { background: var(--accent); color: var(--accent-text); padding: 6px 5px; font-size: 8px; text-align: left; text-transform: uppercase; letter-spacing: 0.2px; font-weight: 700; line-height: 1.25; }
   .inv-table td { padding: 5px 6px; border-bottom: 1px solid var(--line); font-size: 10px; vertical-align: top; line-height: 1.35; }
   .inv-table .r, .inv-table th.r { text-align: right; }
   .inv-table .c, .inv-table th.c { text-align: center; }
-  
+
   .totals-wrap { display: flex; justify-content: flex-end; margin-top: 2px; }
   .totals-box { width: 280px; }
   .totals-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 10.5px; border-bottom: 1px solid var(--line); }
@@ -160,114 +152,59 @@
   .totals-row.subtotal .amt { font-weight: 700; }
   .totals-row.grand { border-top: 2px solid var(--accent); border-bottom: none; margin-top: 4px; padding-top: 6px; font-weight: 800; color: var(--accent); font-size: 13px; }
   .totals-row.grand .lbl { color: var(--accent); }
-  .tpl-gst .totals-row.grand .amt { font-weight: 800; color: var(--accent); }
-  
-  .words-box { background: var(--accent-soft); padding: 8px 12px; border-radius: 4px; font-size: 10px; margin: 10px 0; }
-  .words-box strong { color: var(--accent); text-transform: uppercase; letter-spacing: 0.3px; font-size: 9.5px; }
-  
+
+  .words-box { background: var(--accent-soft); padding: 6px 10px; border-radius: 6px; font-size: 10px; margin: 8px 0; }
+  .words-box strong { color: var(--accent); text-transform: uppercase; letter-spacing: 0.3px; font-size: 9px; }
   .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-size: 10px; }
   .footer-grid h4 { font-size: 9px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent); font-weight: 800; margin-bottom: 4px; }
   .footer-grid p { color: var(--muted); line-height: 1.4; margin-bottom: 2px; font-size: 9.5px; }
-  .footer-grid .kv { display: flex; gap: 5px; margin-bottom: 2px; color: var(--muted); font-size: 9.5px; }
-  .footer-grid .kv strong { color: var(--text); font-weight: 600; }
   .sign-area { margin-top: 18px; text-align: right; padding-top: 6px; }
   .sign-line { border-top: 1px solid var(--text); display: inline-block; padding-top: 5px; font-size: 10px; min-width: 160px; font-weight: 600; }
   .sign-auth { font-size: 10px; font-weight: 700; color: var(--text); margin-top: 22px; letter-spacing: 0.3px; }
-  
+
   .custom-text-top { text-align: center; font-family: 'Poppins', sans-serif; font-weight: 800; letter-spacing: 2px; padding: 4px 0 10px 0; margin-bottom: 10px; border-bottom: 1px dashed currentColor; line-height: 1.3; }
   .custom-text-middle { text-align: center; font-family: 'Poppins', sans-serif; font-weight: 800; letter-spacing: 2px; padding: 10px 0 4px 0; margin-top: 10px; margin-bottom: 8px; border-top: 1px dashed currentColor; line-height: 1.3; }
 
-  /* Extra details box (Application Ref etc.) */
-  .inv-extra-box { margin-top: 10px; padding: 0; text-align: right; }
-  .inv-extra-line { font-size: 10.5px; font-weight: 700; color: var(--text); padding: 2px 0; line-height: 1.5; text-align: right; }
+  .inv-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 10px; border-bottom: 3px solid var(--accent); margin-bottom: 12px; gap: 14px; }
+  .inv-title-box { text-align: right; }
+  .inv-title-box .inv-h1 { font-size: 26px; color: var(--accent); }
 
-  .tpl-classic .inv-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 10px; border-bottom: 3px solid var(--accent); margin-bottom: 12px; }
-  .tpl-classic .inv-title-box { text-align: right; }
-  .tpl-classic .inv-title-box .inv-h1 { font-size: 26px; color: var(--accent); }
-  
   .tpl-modern .inv-wrap { display: grid; grid-template-columns: 180px 1fr; gap: 0; margin: -10mm -12mm; min-height: 297mm; flex: 1; }
   .tpl-modern .inv-side { background: var(--accent); color: #fff; padding: 10mm 14px; }
   .tpl-modern .inv-side .inv-biz-name { color: #fff; font-size: 15px; }
   .tpl-modern .inv-side p { font-size: 9.5px; line-height: 1.4; color: rgba(255,255,255,0.9); }
   .tpl-modern .inv-side h4 { font-size: 8.5px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.7); margin: 10px 0 4px; font-weight: 700; }
   .tpl-modern .inv-main { padding: 10mm 12mm 10mm 14px; display: flex; flex-direction: column; }
-  .tpl-modern .inv-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 10px; border-bottom: 2px solid var(--accent); margin-bottom: 12px; }
+  .tpl-modern .inv-header { border-bottom: 2px solid var(--accent); }
   .tpl-modern .inv-h1 { font-size: 24px; color: var(--accent); }
   @media (max-width: 1024px) { .tpl-modern .inv-wrap { margin: 0; display: block; } .tpl-modern .inv-side { padding: 16px; } .tpl-modern .inv-main { padding: 16px; } }
-  
+
   .tpl-minimal { padding: 14mm 14mm; }
-  .tpl-minimal .inv-header { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .tpl-minimal .inv-header { padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
   .tpl-minimal .inv-h1 { font-size: 18px; color: var(--text); letter-spacing: 4px; font-weight: 500; }
   .tpl-minimal .inv-table th { background: transparent; color: var(--accent); border-bottom: 2px solid var(--accent); padding: 6px 4px; }
   .tpl-minimal .inv-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
   .tpl-minimal .words-box { background: transparent; border: 1px solid var(--line); }
-  .tpl-minimal .inv-details-title { font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; }
-  
-  .tpl-gst .inv-header { display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 2px solid var(--accent); margin-bottom: 10px; }
+
+  .tpl-gst .inv-header { border-bottom: 2px solid var(--accent); margin-bottom: 10px; }
   .tpl-gst .inv-h1 { font-size: 22px; color: var(--accent); }
   .tpl-gst .hsn-table { width: 100%; border-collapse: collapse; font-size: 9.5px; margin-top: 6px; }
-  .tpl-gst .hsn-table th { background: var(--accent-soft); color: var(--accent); padding: 4px 6px; text-align: right; font-weight: 700; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 2px solid var(--accent); }
+  .tpl-gst .hsn-table th { background: var(--accent-soft); color: var(--accent); padding: 4px 6px; text-align: right; font-weight: 700; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.4px; }
   .tpl-gst .hsn-table th:first-child { text-align: left; }
   .tpl-gst .hsn-table td { padding: 4px 6px; text-align: right; border-bottom: 1px solid var(--line); }
   .tpl-gst .hsn-table td:first-child { text-align: left; font-weight: 600; }
-  
-  .tpl-corporate .inv-header { background: var(--accent); color: #fff; padding: 14px 16px; margin: -10mm -12mm 14px -12mm; display: flex; justify-content: space-between; align-items: center; }
+
+  .tpl-corporate .inv-header { background: var(--accent); color: #fff; padding: 14px 16px; margin: -10mm -12mm 14px -12mm; align-items: center; border-bottom: none; }
   .tpl-corporate .inv-header .inv-biz-name { color: #fff; font-size: 20px; }
   .tpl-corporate .inv-header .inv-biz-info { color: rgba(255,255,255,0.85); }
   .tpl-corporate .inv-header .inv-biz-info .biz-line strong { color: #fff; }
   .tpl-corporate .inv-header .inv-h1 { font-size: 22px; color: #fff; letter-spacing: 3px; }
-  .tpl-corporate .inv-title-box { text-align: right; }
-  .tpl-corporate .inv-title-box .inv-sub { font-size: 9px; letter-spacing: 1.5px; color: rgba(255,255,255,0.7); margin-top: 2px; text-transform: uppercase; }
   .tpl-corporate .inv-table th { padding: 8px 6px; font-size: 8.5px; }
   .tpl-corporate .inv-table td { padding: 7px 8px; }
   .tpl-corporate .totals-row.grand { background: var(--accent-soft); padding: 8px 10px; margin-top: 6px; border: none; border-radius: 4px; }
-  .tpl-corporate .inv-details-title { text-transform: uppercase; letter-spacing: 1.5px; font-size: 11px; }
-  
-  .tpl-compact { --accent: #d62828; --accent-soft: #fdecec; --accent-text: #fff; --line: #e2e8f0; }
-  .cp-head { display: flex; justify-content: space-between; align-items: flex-start; border: 1.5px solid var(--accent); padding: 8px 10px; margin-bottom: 8px; }
-  .cp-head-left { display: flex; gap: 10px; align-items: flex-start; }
-  .cp-head .inv-logo-img { max-height: 50px; max-width: 110px; }
-  .cp-biz { font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 3px; }
-  .cp-line { font-size: 8.5px; color: #334155; line-height: 1.55; }
-  .cp-line strong { color: #0f172a; font-weight: 700; }
-  .cp-title { font-size: 16px; font-weight: 800; color: #0f172a; text-align: right; letter-spacing: 0.4px; white-space: nowrap; }
-  .cp-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-  .cp-box { border: 1px solid var(--accent); padding: 6px 8px; min-height: 72px; }
-  .cp-box-label { font-size: 8px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-  .cp-box-name { font-size: 10px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
-  .cp-kv { display: flex; justify-content: space-between; gap: 8px; font-size: 8.5px; color: #334155; padding: 1px 0; }
-  .cp-kv b { color: #0f172a; font-weight: 700; }
-  .cp-table { width: 100%; border-collapse: collapse; font-size: 8.5px; }
-  .cp-table th { background: var(--accent); color: var(--accent-text); padding: 5px 4px; font-size: 7.5px; font-weight: 700; text-transform: uppercase; text-align: left; line-height: 1.25; }
-  .cp-table td { padding: 5px 4px; border-bottom: 1px solid var(--line); vertical-align: top; color: #0f172a; }
-  .cp-table .r { text-align: right; }
-  .cp-table .c { text-align: center; }
-  .cp-bottom { display: flex; justify-content: flex-end; margin-top: 8px; }
-  .cp-totals { width: 240px; border: 1px solid var(--line); }
-  .cp-totals .totals-row { padding: 4px 8px; font-size: 8.5px; border-bottom: 1px solid var(--line); }
-  .cp-totals .totals-row .lbl { color: #475569; }
-  .cp-totals .totals-row .amt { font-weight: 700; color: #0f172a; }
-  .cp-grand { background: var(--accent); color: var(--accent-text); display: flex; justify-content: space-between; padding: 6px 8px; font-size: 10.5px; font-weight: 800; }
-  .cp-words { border: 1px solid var(--accent); padding: 5px 8px; font-size: 8.5px; margin-top: 8px; color: #0f172a; }
-  .cp-words strong { color: var(--accent); }
-  .cp-hsn { margin-top: 8px; }
-  .cp-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px; font-size: 8px; color: #334155; gap: 12px; }
-  .cp-bank-title { color: var(--accent); font-weight: 800; font-size: 8.5px; text-transform: uppercase; margin-bottom: 3px; }
-  .cp-bank div { line-height: 1.6; }
-  .cp-bank strong { color: #0f172a; }
-  .cp-sign { text-align: right; font-size: 8.5px; color: #0f172a; font-weight: 700; min-width: 180px; }
-  .cp-sign-space { height: 30px; }
-  .cp-sign-line { border-top: 1px solid #0f172a; padding-top: 3px; }
-  .cp-client { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border: 1px solid var(--accent); padding: 6px 8px; min-height: 72px; }
-  .cp-client-main { flex: 1.3; }
-  .cp-client-gst { flex: 1; }
-  .cp-party-label { font-size: 7.5px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; font-weight: 700; margin-bottom: 3px; }
-  .cp-client .cp-box-name { font-size: 11px; margin-bottom: 3px; }
-  .cp-client-addr { font-size: 8.5px; color: #64748b; line-height: 1.5; }
-  .cp-gstin { font-size: 9.5px; font-weight: 800; color: #0f172a; word-break: break-all; margin-bottom: 2px; }
-  .cp-state { font-size: 8.5px; font-weight: 700; color: var(--accent); line-height: 1.5; }
+
   .tpl-compact { padding: 8mm 10mm; font-size: 10px; }
-  .tpl-compact .inv-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--accent); margin-bottom: 8px; }
+  .tpl-compact .inv-header { padding-bottom: 8px; border-bottom: 1px solid var(--accent); margin-bottom: 8px; align-items: center; }
   .tpl-compact .inv-h1 { font-size: 20px; color: var(--accent); letter-spacing: 2px; }
   .tpl-compact .inv-biz-name { font-size: 15px; }
   .tpl-compact .inv-biz-info { font-size: 9px; }
@@ -277,98 +214,70 @@
   .tpl-compact .totals-row { padding: 3px 0; font-size: 10px; }
   .tpl-compact .totals-row.grand { font-size: 12px; padding-top: 5px; }
   .tpl-compact .words-box { padding: 4px 8px; font-size: 9px; margin: 5px 0; }
-  .tpl-compact .inv-details-box { font-size: 9.5px; }
-  .tpl-compact .inv-meta-row { padding: 1px 0; font-size: 9.5px; }
   .tpl-compact .footer-grid { margin-top: 8px; padding-top: 6px; gap: 12px; }
-  .tpl-compact .brand-footer { margin-top: 8px; }
   .tpl-compact .sign-area { margin-top: 12px; }
-  .tpl-compact .inv-detail-row { font-size: 9.5px; }
-  .tpl-compact .inv-party-name { font-size: 11px; }
-  .tpl-compact .inv-party-info { font-size: 9px; }
-  .tpl-compact .inv-details-title { font-size: 11px; margin-bottom: 3px; }
-  
+
   .tpl-rounded { padding: 12mm 12mm; }
-  .tpl-rounded .inv-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 18px; background: var(--accent-soft); border-radius: 14px; margin-bottom: 14px; }
+  .tpl-rounded .inv-header { padding: 14px 18px; background: var(--accent-soft); border-radius: 14px; margin-bottom: 14px; border-bottom: none; }
   .tpl-rounded .inv-h1 { font-size: 24px; color: var(--accent); letter-spacing: 1.5px; }
-  .tpl-rounded .inv-biz-name { font-size: 18px; }
   .tpl-rounded .inv-table { border-collapse: separate; border-spacing: 0; border-radius: 10px; overflow: hidden; }
   .tpl-rounded .inv-table th { background: var(--accent); padding: 8px 8px; font-size: 8px; letter-spacing: 0.5px; }
   .tpl-rounded .inv-table td { padding: 7px 10px; font-size: 10px; border-bottom: 1px solid var(--line); }
   .tpl-rounded .inv-table tr:last-child td { border-bottom: none; }
   .tpl-rounded .words-box { background: var(--accent-soft); border-radius: 10px; padding: 8px 14px; }
   .tpl-rounded .totals-row.grand { background: var(--accent-soft); padding: 8px 12px; margin-top: 8px; border: none; border-radius: 8px; }
-  .tpl-rounded .inv-details-title { color: var(--accent); }
   .tpl-rounded .footer-grid { background: var(--accent-soft); padding: 12px 14px; border-radius: 10px; border-top: none; margin-top: 14px; }
   .tpl-rounded .footer-grid h4 { color: var(--accent); }
   .tpl-rounded .sign-line { border-top: 1.5px solid var(--accent); }
-  
-  .tpl-gst-detailed .inv-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 12px; border-bottom: 3px double var(--accent); margin-bottom: 12px; }
+
+  .tpl-gst-detailed .inv-header { border-bottom: 3px double var(--accent); }
   .tpl-gst-detailed .inv-h1 { font-size: 24px; color: var(--accent); letter-spacing: 2px; }
-  .tpl-gst-detailed .inv-biz-name { font-size: 18px; }
   .tpl-gst-detailed .inv-table th { padding: 6px 5px; font-size: 8px; letter-spacing: 0.3px; }
   .tpl-gst-detailed .inv-table td { padding: 6px 6px; font-size: 10px; }
-  .gst-info-bar { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; font-size: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  .gst-info-bar .item { display: flex; align-items: center; gap: 5px; }
-  .gst-info-bar .item .lbl { color: var(--accent); font-weight: 600; font-size: 9px; text-transform: uppercase; letter-spacing: 0.4px; }
-  .gst-info-bar .item .val { color: var(--text); font-weight: 800; font-size: 11px; }
-  .rate-summary-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text); margin: 15px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
-  .rate-summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
-  .rate-card { background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 8px; padding: 8px 10px; text-align: center; }
-  .rate-card .r-label { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 3px; }
-  .rate-card .r-value { font-size: 13px; font-weight: 800; color: var(--text); font-family: 'Poppins', sans-serif; }
-  .rate-card .r-tax { font-size: 9px; color: var(--muted); margin-top: 2px; }
+
+  .tpl-gst-lite { padding: 12mm 14mm; }
+  .tpl-gst-lite .inv-header { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--accent); }
+  .tpl-gst-lite .inv-h1 { font-size: 26px; color: var(--accent); letter-spacing: 3px; font-weight: 700; }
+  .tpl-gst-lite .inv-table { margin: 10px 0; border-radius: 6px; overflow: hidden; }
+  .tpl-gst-lite .inv-table th { background: var(--accent); padding: 7px 6px; font-size: 8.5px; letter-spacing: 0.3px; }
+  .tpl-gst-lite .inv-table td { padding: 6px 8px; font-size: 10px; }
+  .tpl-gst-lite .inv-table tr:nth-child(even) td { background: #f8fafc; }
+  .gst-lite-hsn-table { width: 100%; border-collapse: collapse; font-size: 9.5px; margin-top: 8px; }
+  .gst-lite-hsn-table th { background: var(--accent-soft); color: var(--accent); padding: 5px 8px; text-align: right; font-weight: 800; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 2px solid var(--accent); }
+  .gst-lite-hsn-table th:first-child { text-align: left; }
+  .gst-lite-hsn-table td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--line); font-size: 9.5px; }
+  .gst-lite-hsn-table td:first-child { text-align: left; font-weight: 700; color: var(--accent); }
+
+  .rate-summary-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent); margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
   .gst-detail-hsn { width: 100%; border-collapse: collapse; font-size: 9.5px; margin-top: 6px; border: 1px solid var(--accent); border-radius: 6px; overflow: hidden; }
   .gst-detail-hsn th { background: var(--accent-soft); color: var(--accent); padding: 6px 8px; text-align: right; font-weight: 800; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1.5px solid var(--accent); }
   .gst-detail-hsn th:first-child { text-align: left; }
   .gst-detail-hsn td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--line); font-size: 9.5px; }
   .gst-detail-hsn td:first-child { text-align: left; font-weight: 700; color: var(--accent); }
-  .gst-detail-hsn tr:last-child td { border-bottom: none; }
-  .gst-detail-hsn tr.total-row { background: var(--accent-soft); font-weight: 800; }
-  
-  .tpl-gst-lite { padding: 12mm 14mm; }
-  .tpl-gst-lite .inv-header { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--accent); display: flex; justify-content: space-between; align-items: flex-start; }
-  .tpl-gst-lite .inv-h1 { font-size: 26px; color: var(--accent); letter-spacing: 3px; font-weight: 700; }
-  .tpl-gst-lite .inv-biz-name { font-size: 20px; color: var(--accent); }
-  .tpl-gst-lite .inv-table { margin: 10px 0; border-radius: 6px; overflow: hidden; }
-  .tpl-gst-lite .inv-table th { background: var(--accent); padding: 7px 6px; font-size: 8.5px; letter-spacing: 0.3px; }
-  .tpl-gst-lite .inv-table td { padding: 6px 8px; font-size: 10px; }
-  .tpl-gst-lite .inv-table tr:nth-child(even) td { background: #f8fafc; }
-  .gst-lite-summary { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-top: 12px; align-items: start; }
-  .gst-lite-summary .totals-box { width: 100%; }
-  .gst-lite-hsn-table { width: 100%; border-collapse: collapse; font-size: 9.5px; border: 1px solid var(--line); margin-top: 4px; }
-  .gst-lite-hsn-table th { background: var(--accent-soft); color: var(--accent); padding: 6px 8px; text-align: right; font-weight: 800; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 2px solid var(--accent); }
-  .gst-lite-hsn-table th:first-child { text-align: left; }
-  .gst-lite-hsn-table td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line); font-size: 9.5px; }
-  .gst-lite-hsn-table td:first-child { text-align: left; font-weight: 700; color: var(--accent); }
-  .gst-lite-hsn-table tr:last-child td { border-bottom: none; }
 
   .tpl-standard { padding: 12mm 12mm; }
-  .tpl-standard .inv-header { border: 2px solid var(--accent); padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .tpl-standard .inv-header { border: 2px solid var(--accent); padding: 12px 14px; margin-bottom: 10px; align-items: center; border-bottom-width: 2px; }
   .tpl-standard .inv-biz-name { font-size: 20px; font-weight: 800; }
-  .tpl-standard .inv-biz-info { font-size: 9.5px; }
   .tpl-standard .inv-h1 { font-size: 22px; letter-spacing: 2px; text-transform: uppercase; }
-  .tpl-standard .inv-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-  .tpl-standard .inv-box { border: 1.5px solid var(--accent); padding: 8px 10px; min-height: 100px; font-size: 10px; }
-  .tpl-standard .inv-box-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--accent); padding-bottom: 3px; margin-bottom: 6px; font-weight: 800; }
-  .tpl-standard .inv-box-detail-row { display: flex; justify-content: space-between; padding: 2px 0; font-size: 10px; }
-  .tpl-standard .inv-box-detail-row .lbl { color: #475569; }
-  .tpl-standard .inv-box-detail-row .val { font-weight: 700; }
+  .inv-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .inv-box { border: 1.5px solid var(--accent); padding: 8px 10px; min-height: 100px; font-size: 10px; }
+  .inv-box-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--accent); padding-bottom: 3px; margin-bottom: 6px; font-weight: 800; }
+  .inv-box-detail-row { display: flex; justify-content: space-between; padding: 2px 0; font-size: 10px; }
+  .inv-box-detail-row .lbl { color: #475569; }
+  .inv-box-detail-row .val { font-weight: 700; }
   .tpl-standard .inv-table { border: 1.5px solid var(--accent); margin: 0 0 10px 0; }
-  .tpl-standard .inv-table th { background: var(--accent); padding: 7px 5px; border-right: 1px solid #fff; font-size: 8px; }
-  .tpl-standard .inv-table th:last-child { border-right: none; }
+  .tpl-standard .inv-table th { padding: 7px 5px; border-right: 1px solid #fff; font-size: 8px; }
   .tpl-standard .inv-table td { border: 1px solid #d1d5db; padding: 5px 7px; font-size: 10px; }
-  .tpl-standard .inv-table tr:last-child td { border-bottom: 1.5px solid var(--accent); }
-  .tpl-standard .totals-box { border: 1.5px solid var(--accent); width: 300px; padding: 0; }
+  .tpl-standard .words-box { background: transparent; border: 1.5px solid var(--accent); border-radius: 0; margin-top: 10px; }
+  .tpl-standard .totals-box { border: 1.5px solid var(--accent); width: 300px; }
   .tpl-standard .totals-row { padding: 5px 10px; border-bottom: 1px solid #d1d5db; font-size: 10.5px; }
   .tpl-standard .totals-row.grand { background: var(--accent); color: var(--accent-text); padding: 8px 12px; border: none; margin-top: 0; }
   .tpl-standard .totals-row.grand .lbl { color: var(--accent-text); }
-  .tpl-standard .words-box { background: transparent; border: 1.5px solid var(--accent); border-radius: 0; margin-top: 10px; }
 
   .tpl-freelancer { padding: 12mm 12mm; }
-  .tpl-freelancer .inv-header { display: flex; align-items: center; gap: 16px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 2px solid var(--accent-soft); }
+  .tpl-freelancer .inv-header { align-items: center; gap: 16px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 2px solid var(--accent-soft); }
   .tpl-freelancer .inv-avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: var(--accent-text); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; font-family: 'Poppins', sans-serif; flex-shrink: 0; box-shadow: 0 4px 14px rgba(99,102,241,0.35); text-transform: uppercase; overflow: hidden; }
   .tpl-freelancer .inv-h1 { font-size: 22px; color: var(--accent); letter-spacing: 1px; }
-  .tpl-freelancer .inv-biz-name { font-size: 20px; }
   .tpl-freelancer .inv-table th { background: var(--accent); padding: 8px 7px; }
   .tpl-freelancer .inv-table td { padding: 7px; }
   .tpl-freelancer .totals-row.grand { background: var(--accent-soft); padding: 10px 12px; color: var(--accent); border: none; border-radius: 10px; }
@@ -376,7 +285,7 @@
   .tpl-freelancer .footer-grid { background: #f8fafc; padding: 12px 14px; border-radius: 10px; border-top: none; }
 
   .tpl-premium-hsn { padding: 15mm 15mm; }
-  .tpl-premium-hsn .inv-header { background: var(--accent); color: #fff; padding: 24px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .tpl-premium-hsn .inv-header { background: var(--accent); color: #fff; padding: 24px; border-radius: 12px; align-items: center; margin-bottom: 24px; border-bottom: none; }
   .tpl-premium-hsn .inv-biz-name { color: #fff; font-size: 24px; font-weight: 800; }
   .tpl-premium-hsn .inv-biz-info { color: rgba(255,255,255,0.8); margin-top: 6px; }
   .tpl-premium-hsn .inv-biz-info .biz-line strong { color: #fff; }
@@ -387,11 +296,6 @@
   .tpl-premium-hsn .totals-box { width: 340px; }
   .tpl-premium-hsn .totals-row { padding: 8px 0; font-size: 12px; }
   .tpl-premium-hsn .totals-row.grand { font-size: 16px; padding-top: 12px; }
-  .tpl-premium-hsn .footer-grid { margin-top: auto; padding-top: 20px; font-size: 11px; }
-  .tpl-premium-hsn .hsn-summary-wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start; margin-top: 10px; }
-  .tpl-premium-hsn .hsn-table { font-size: 10px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .tpl-premium-hsn .hsn-table th { padding: 8px; font-size: 9px; background: var(--accent-soft); color: var(--accent); }
-  .tpl-premium-hsn .hsn-table td { padding: 8px; }
 
   .tpl-structured { padding: 12mm 14mm; font-family: 'Inter', sans-serif; color: #000; }
   .tpl-structured .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
@@ -403,8 +307,7 @@
   .tpl-structured .bill-right { flex: 1; text-align: right; font-size: 10px; line-height: 1.6; }
   .tpl-structured .bill-left strong { font-size: 11px; font-weight: 700; display: block; margin-bottom: 3px; }
   .tpl-structured .bill-right .inv-details-title { font-weight: 700; margin-bottom: 6px; font-size: 11px; }
-  .tpl-structured .bill-right .meta-row { display: flex; justify-content: flex-end; gap: 20px; }
-  .tpl-structured .bill-right .meta-row span:first-child { color: #333; }
+  .tpl-structured .meta-row { display: flex; justify-content: flex-end; gap: 20px; }
   .tpl-structured .items-table { width: 100%; border-collapse: collapse; font-size: 10px; margin-bottom: 15px; }
   .tpl-structured .items-table th { text-align: left; padding: 6px 4px; border-bottom: 1.5px solid #000; font-weight: 700; }
   .tpl-structured .items-table th.r, .tpl-structured .items-table td.r { text-align: right; }
@@ -412,13 +315,13 @@
   .tpl-structured .items-table td { padding: 6px 4px; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
   .tpl-structured .items-table tfoot td { border-top: 1.5px solid #000; border-bottom: 1.5px solid #000; font-weight: 700; padding: 8px 4px; }
   .tpl-structured .bottom-grid { display: grid; grid-template-columns: 1.5fr 1.2fr 1fr; gap: 20px; font-size: 9.5px; line-height: 1.4; }
-  .tpl-structured .bottom-left .sec-title { font-weight: 700; margin-bottom: 4px; margin-top: 10px; }
-  .tpl-structured .bottom-left .sec-title:first-child { margin-top: 0; }
+  .tpl-structured .sec-title { font-weight: 700; margin-bottom: 4px; margin-top: 10px; }
+  .tpl-structured .sec-title:first-child { margin-top: 0; }
   .tpl-structured .bottom-mid .tot-row { display: flex; justify-content: space-between; padding: 3px 0; }
   .tpl-structured .bottom-mid .tot-row.total { border-top: 1.5px solid #000; font-weight: 700; margin-top: 4px; padding-top: 6px; font-size: 11px; }
   .tpl-structured .bottom-right { text-align: right; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 10px; }
-  .tpl-structured .bottom-right .sign-space { height: 50px; }
-  .tpl-structured .bottom-right .sign-line { font-weight: 700; }
+  .tpl-structured .sign-space { height: 50px; }
+  .tpl-structured .sign-line { font-weight: 700; }
 
   .logo-upload-wrap { display: flex; gap: 10px; align-items: center; padding: 10px; background: #f8fafc; border-radius: 8px; border: 1.5px dashed #cbd5e1; }
   .logo-preview { width: 90px; height: 66px; background: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center; border: 1px solid #e2e8f0; flex-shrink: 0; overflow: hidden; padding: 4px; }
@@ -429,30 +332,22 @@
   .btn-upload:hover { background: #2563eb; }
   .btn-remove-logo { padding: 5px 10px; background: #fee2e2; color: #dc2626; border: none; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
   .btn-remove-logo:hover { background: #fecaca; }
-  .inv-logo-img { max-height: 60px; max-width: 150px; object-fit: contain; display: block; }
+  .inv-logo-img { max-height: 60px; max-width: 150px; object-fit: contain; display: block; margin-bottom: 6px; }
   .inv-logo-side { max-height: 60px; max-width: 150px; object-fit: contain; display: block; margin: 0 auto 10px auto; background: rgba(255,255,255,0.9); padding: 4px; border-radius: 6px; }
-  .inv-logo-corporate { max-height: 55px; max-width: 140px; object-fit: contain; display: block; background: #fff; padding: 3px 6px; border-radius: 6px; }
-  .inv-logo-wrap { display: flex; align-items: center; gap: 14px; }
-  .panel-head .panel-hint { font-size: 9px; opacity: 0.6; text-transform: none; letter-spacing: 0; font-weight: 500; margin-left: auto; margin-right: 8px; }
+  .inv-logo-corporate { max-height: 55px; max-width: 140px; object-fit: contain; display: block; background: #fff; padding: 3px 6px; border-radius: 6px; margin-bottom: 6px; }
 
   .bill-to-wrap { display: grid; gap: 14px; align-items: flex-start; }
   .bill-to-wrap.has-gstin { grid-template-columns: 1.35fr 1fr; }
   .bill-to-gstin-label { font-size: 8.5px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
   .bill-to-gstin-value { font-size: 10px; font-weight: 700; color: var(--text); word-break: break-all; line-height: 1.35; }
   .bill-to-gstin-state { font-size: 9.5px; color: var(--accent); font-weight: 600; margin-top: 2px; line-height: 1.4; }
-  .bill-to-gstin-state strong { font-weight: 700; }
 
   .client-state-hint { font-size: 10.5px; margin-top: 4px; min-height: 15px; line-height: 1.4; font-weight: 600; }
   .client-state-hint.success { color: #059669; }
   .client-state-hint.empty { color: #94a3b8; }
 
-  .inv-table td.r, .inv-table th.r,
-  .totals-row .amt, .totals-row span:last-child,
-  .gst-detail-hsn td, .gst-detail-hsn th,
-  .gst-lite-hsn-table td, .gst-lite-hsn-table th,
-  .rate-card .r-value, .rate-card .r-tax { 
-    white-space: nowrap; 
-  }
+  .inv-table td.r, .inv-table th.r, .totals-row .amt, .totals-row span:last-child,
+  .gst-detail-hsn td, .gst-detail-hsn th, .gst-lite-hsn-table td, .gst-lite-hsn-table th { white-space: nowrap; }
 
   @media print {
     @page { size: A4 portrait; margin: 0; }
@@ -461,24 +356,19 @@
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
-    .app-bar, .toolbar, aside, .print-warning, .toast { display: none !important; }
+    .app-bar, .toolbar, aside, .toast { display: none !important; }
     .layout { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; gap: 0 !important; }
     main { display: block !important; padding: 0 !important; margin: 0 !important; }
     #invoicePreview { width: 210mm !important; min-height: 297mm !important; height: auto !important; margin: 0 !important; box-shadow: none !important; overflow: visible !important; }
-    #invoicePreview.tpl-modern, #invoicePreview.tpl-premium-hsn { padding: 10mm 12mm !important; }
-    #invoicePreview.tpl-modern .inv-wrap { margin: 0 !important; height: 100% !important; min-height: calc(297mm - 20mm) !important; }
     .inv-table tr, .gst-detail-hsn tr, .gst-lite-hsn-table tr,
-    .words-box, .totals-wrap, .footer-grid, .sign-area,
-    .rate-summary-title, .inv-extra-box { page-break-inside: avoid; break-inside: avoid; }
+    .words-box, .totals-wrap, .footer-grid, .sign-area { page-break-inside: avoid; break-inside: avoid; }
     .custom-text-top, .custom-text-middle { page-break-after: avoid; break-after: avoid; }
   }
-  .print-warning { position: fixed; top: 70px; right: 20px; background: #fef3c7; color: #92400e; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; border: 1px solid #fcd34d; z-index: 100; display: none; }
-  .print-warning.show { display: block; }
 </style>
 </head>
 <body autocomplete="off">
 
-<div class="app-bar no-print">
+<div class="app-bar">
   <div style="max-width:1600px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
     <div>
       <h1>🧾 Invoice Generator</h1>
@@ -508,26 +398,24 @@
         <option value="premium-hsn">🌟 Premium HSN</option>
         <option value="structured">📋 Structured Clean</option>
       </select>
-      <a href="software.html" style="padding:8px 14px;background:rgba(255,255,255,0.15);color:#fff;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;">← Back</a>
     </div>
   </div>
 </div>
 
-<div class="toolbar no-print">
+<div class="toolbar">
   <button class="btn btn-primary" onclick="loadSample()">⚡ Load Sample</button>
   <button class="btn btn-success" onclick="printAndSave()">📄 Print / Save PDF</button>
   <button class="btn btn-outline" onclick="saveJSON()">💾 Full Backup</button>
   <button class="btn btn-outline" onclick="document.getElementById('loadFile').click()">📂 Restore Backup</button>
   <input type="file" id="loadFile" accept=".json" style="display:none" onchange="loadJSON(event)">
-  <button class="btn btn-ghost" onclick="clearAll()">🗑️ Clear Form</button>
+  <button class="btn btn-primary" onclick="clearAll()">➕ New Invoice</button>
   <button class="btn btn-ghost" style="color:#dc2626;" onclick="nukeEverything()">💥 Reset Everything</button>
+  <span id="saveStatus" style="margin-left:auto;font-size:12px;font-weight:600;color:#059669;"></span>
 </div>
 
-<div class="print-warning" id="printWarning">⚠️ Auto-scaling to fit page</div>
-
 <div class="layout">
-  <aside class="no-print" autocomplete="off">
-    <div class="panel" id="profilePanel">
+  <aside autocomplete="off">
+    <div class="panel">
       <div class="panel-head" onclick="togglePanel(this, 'profileBody')">
         <div style="display:flex;align-items:center;">💼 Saved Detail <span class="history-badge purple" id="profileCount">0</span></div>
         <span>▼</span>
@@ -537,7 +425,7 @@
       </div>
     </div>
 
-    <div class="panel" id="historyPanel">
+    <div class="panel">
       <div class="panel-head" onclick="togglePanel(this, 'historyBody')">
         <div style="display:flex;align-items:center;">📚 Saved Invoices <span class="history-badge" id="historyCount">0</span></div>
         <span>▼</span>
@@ -547,7 +435,7 @@
       </div>
     </div>
 
-    <div class="panel" id="themeColorPanel">
+    <div class="panel">
       <div class="panel-head" onclick="togglePanel(this, 'themeColorBody')">
         <div style="display:flex;align-items:center;">🎨 Theme Color <span class="history-badge" id="themeColorBadge" style="background:#64748b;">AUTO</span></div>
         <span>▼</span>
@@ -560,15 +448,11 @@
             <span id="tpColorHex">Template ki apni color use hogi</span>
           </div>
         </div>
-
         <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;margin-bottom:12px;" onclick="resetThemeColor()">🔄 Use Template Default</button>
-
         <div class="theme-section-label">Theme Colors</div>
         <div class="theme-grid" id="themeColorsGrid"></div>
-
         <div class="theme-section-label" style="margin-top:12px;">Standard Colors</div>
         <div class="theme-grid" id="standardColorsGrid"></div>
-
         <div class="field" style="margin-top:14px;">
           <label>Custom Color</label>
           <input type="color" id="ctAccentColor" value="#1e3a8a" oninput="applyCustomAccent(this.value)">
@@ -576,7 +460,7 @@
       </div>
     </div>
 
-    <div class="panel" id="customPanel">
+    <div class="panel">
       <div class="panel-head" onclick="togglePanel(this, 'customBody')">
         <div style="display:flex;align-items:center;">🕉️ Custom Header Text <span class="history-badge saffron" id="customBadge">ON</span></div>
         <span>▼</span>
@@ -611,9 +495,7 @@
         <div class="field">
           <label>Business Logo</label>
           <div class="logo-upload-wrap">
-            <div class="logo-preview" id="logoPreview">
-              <span class="logo-placeholder">No logo</span>
-            </div>
+            <div class="logo-preview" id="logoPreview"><span class="logo-placeholder">No logo</span></div>
             <div class="logo-actions">
               <label class="btn-upload">
                 📤 Upload Logo
@@ -624,26 +506,17 @@
             </div>
           </div>
         </div>
-        <div class="field"><label>Business Name</label><input id="bName" autocomplete="off" oninput="handleBizNameChange(this.value)"></div>
+        <div class="field"><label>Business Name</label><input id="bName" autocomplete="off" oninput="sync()"></div>
         <div class="field"><label>Reg Address</label><textarea id="bAddr" rows="2" autocomplete="off" oninput="sync()"></textarea></div>
-        
         <div class="grid2">
           <div class="field"><label>GSTIN</label><input id="bGstin" maxlength="15" style="text-transform:uppercase;" autocomplete="off" oninput="this.value=this.value.toUpperCase(); autoPanFromGstin(); autoTaxFromState(); sync()"></div>
           <div class="field"><label>PAN</label><input id="bPan" autocomplete="off" oninput="sync()"></div>
         </div>
-        
         <div class="field"><label>Udyam Registration No.</label><input id="bUdyam" autocomplete="off" oninput="sync()" placeholder="UDYAM-RJ-XX-XXXXXXX"></div>
-
         <div class="grid2">
           <div class="field"><label>Email</label><input id="bEmail" autocomplete="off" oninput="sync()"></div>
           <div class="field"><label>Phone</label><input id="bPhone" autocomplete="off" oninput="sync()"></div>
         </div>
-        
-        <div class="field">
-          <label>Website</label>
-          <input id="bWebsite" autocomplete="off" oninput="sync()" placeholder="e.g. www.bostonservices.in">
-        </div>
-
         <div class="field"><label>Additional Info</label><textarea id="bExtra" rows="2" placeholder="Extra line — e.g. Website, alt phone" autocomplete="off" oninput="sync()"></textarea></div>
         <button class="btn btn-warning btn-sm" style="width:100%;justify-content:center;margin-top:6px;" onclick="saveBusinessProfile()">💾 Save Business + Bank + Logo</button>
       </div>
@@ -652,11 +525,10 @@
     <div class="panel">
       <div class="panel-head" onclick="togglePanel(this, 'cliBody')">👤 Bill To (Client) <span>▼</span></div>
       <div class="panel-body" id="cliBody">
-        <select id="cName" style="width: 100%; padding: 8px 10px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 13px; background: #fff; margin-bottom: 6px;" onchange="onClientSelect(this.value)">
+        <select id="cName" style="width:100%;padding:8px 10px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;background:#fff;margin-bottom:6px;" onchange="onClientSelect(this.value)">
           <option value="">-- Select Party (Or Type Below) --</option>
         </select>
-        <input id="cNameManual" placeholder="Or type Client Name manually" style="width: 100%; padding: 8px 10px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 13px; margin-bottom: 10px;" oninput="onManualClientType(this.value)" autocomplete="off">
-        
+        <input id="cNameManual" placeholder="Or type Client Name manually" style="width:100%;padding:8px 10px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;margin-bottom:10px;" oninput="onClientNameInput(this.value)" autocomplete="off">
         <div class="field"><label>Address</label><textarea id="cAddr" rows="2" autocomplete="off" oninput="sync()"></textarea></div>
         <div class="field">
           <label>GSTIN <span style="font-size:9px;color:#94a3b8;font-weight:500;text-transform:none;letter-spacing:0;">(optional)</span></label>
@@ -683,7 +555,7 @@
           <div id="mPlaceHint" class="client-state-hint empty"></div>
         </div>
         <div class="details-section">
-          <div class="details-heading"><span>Details (box mein dikhenge)</span></div>
+          <div class="details-heading"><span>Details</span></div>
           <div id="detailsContainer"></div>
           <button class="btn btn-success btn-sm" style="margin-top:6px;width:100%;justify-content:center;" onclick="addDetail()">➕ Add Line</button>
         </div>
@@ -698,7 +570,6 @@
             <div class="item-label">Description</div>
             <div class="item-label">HSN</div>
             <div class="item-label">Qty</div>
-            <div class="item-label">UMO</div>
             <div class="item-label">Rate</div>
             <div class="item-label">GST%</div>
             <div></div>
@@ -736,7 +607,7 @@
 
     <div class="panel">
       <div class="panel-head" onclick="togglePanel(this, 'bankBody')">
-        <span style="display:flex;align-items:center;gap:6px;">🏦 Bank Details <span class="panel-hint">(profile me save hoga)</span></span>
+        <span style="display:flex;align-items:center;gap:6px;">🏦 Bank Details <span style="font-size:9px;opacity:0.6;text-transform:none;letter-spacing:0;font-weight:500;">(profile me save hoga)</span></span>
         <span>▼</span>
       </div>
       <div class="panel-body" id="bankBody">
@@ -745,7 +616,7 @@
         <div class="field"><label>Account Number</label><input id="bkAc" autocomplete="off" oninput="sync()"></div>
         <div class="field" style="margin-bottom:6px;">
           <label>IFSC Code</label>
-          <input id="bkIfsc" maxlength="11" style="text-transform:uppercase;" autocomplete="off" oninput="onIfscInput(this.value); sync()">
+          <input id="bkIfsc" maxlength="11" style="text-transform:uppercase;" autocomplete="off" oninput="onIfscInput(this.value)">
           <div id="ifscStatus" class="ifsc-status idle"></div>
         </div>
         <div class="field"><label>Branch (auto)</label><input id="bkBranch" readonly></div>
@@ -786,65 +657,37 @@
 <div class="toast" id="toast">✓ Saved</div>
 
 <script>
-const ORIGINAL_TITLE = document.title;
-let toastTimer = null;
-
-const TEMPLATE_NAMES = {
-  'classic': 'Classic', 'modern': 'Modern', 'minimal': 'Minimal', 'gst': 'GSTPro',
-  'corporate': 'Corporate', 'compact': 'Compact', 'rounded': 'Rounded',
-  'gst-detailed': 'GSTDetailed', 'gst-lite': 'GSTLite', 'standard': 'Standard',
-  'freelancer': 'Freelancer', 'premium-hsn': 'PremiumHSN', 'structured': 'StructuredClean'
+/* ═══════════ CONSTANTS ═══════════ */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 };
 
-const VALID_TEMPLATES = Object.keys(TEMPLATE_NAMES);
+const VALID_TEMPLATES = ['classic','modern','minimal','gst','corporate','compact','rounded','gst-detailed','gst-lite','standard','freelancer','premium-hsn','structured'];
+
+const DEFAULT_ACCENT = {
+  classic:'#1e3a8a', modern:'#0e7490', minimal:'#111827', gst:'#7c2d12', corporate:'#1e293b',
+  compact:'#374151', rounded:'#7c3aed', 'gst-detailed':'#065f46', 'gst-lite':'#0369a1',
+  standard:'#111827', freelancer:'#6366f1', 'premium-hsn':'#0f172a', structured:'#000000'
+};
 
 const COLOR_NAMES = {
-  '#1e3a8a': 'Navy Blue', '#0e7490': 'Teal', '#111827': 'Charcoal', '#7c2d12': 'Brown',
-  '#1e293b': 'Slate', '#374151': 'Gray', '#7c3aed': 'Purple', '#065f46': 'Forest Green',
-  '#0369a1': 'Ocean Blue', '#6366f1': 'Indigo', '#dc2626': 'Red', '#16a34a': 'Green',
-  '#f59e0b': 'Amber', '#000000': 'Black', '#ffffff': 'White', '#0f172a': 'Midnight',
-  '#0891b2': 'Cyan', '#e11d48': 'Rose', '#7e22ce': 'Violet', '#ea580c': 'Orange',
-  '#0d9488': 'Emerald', '#4f46e5': 'Royal Blue', '#be123c': 'Crimson', '#15803d': 'Leaf Green'
+  '#1e3a8a':'Navy Blue','#0e7490':'Teal','#111827':'Charcoal','#7c2d12':'Brown','#1e293b':'Slate',
+  '#374151':'Gray','#7c3aed':'Purple','#065f46':'Forest Green','#0369a1':'Ocean Blue','#6366f1':'Indigo',
+  '#dc2626':'Red','#16a34a':'Green','#f59e0b':'Amber','#000000':'Black','#ffffff':'White','#0f172a':'Midnight',
+  '#0891b2':'Cyan','#e11d48':'Rose','#7e22ce':'Violet','#ea580c':'Orange','#0d9488':'Emerald',
+  '#4f46e5':'Royal Blue','#be123c':'Crimson','#15803d':'Leaf Green'
 };
 
 const THEME_COLORS = [
-  ['#ffffff', '#000000', '#f5f5dc', '#1e3a8a', '#3b82f6', '#dc2626', '#16a34a', '#7c3aed', '#0e7490', '#f59e0b'],
-  ['#f8fafc', '#475569', '#f0f0dd', '#dbeafe', '#bfdbfe', '#fee2e2', '#dcfce7', '#ede9fe', '#cffafe', '#fef3c7'],
-  ['#e2e8f0', '#334155', '#d4d4b0', '#93c5fd', '#60a5fa', '#fca5a5', '#86efac', '#c4b5fd', '#67e8f9', '#fcd34d'],
-  ['#cbd5e1', '#1e293b', '#a3a37a', '#3b82f6', '#2563eb', '#dc2626', '#16a34a', '#7c3aed', '#0e7490', '#f59e0b'],
-  ['#94a3b8', '#0f172a', '#71714d', '#1e40af', '#1e3a8a', '#991b1b', '#166534', '#5b21b6', '#155e75', '#b45309']
+  ['#ffffff','#000000','#f5f5dc','#1e3a8a','#3b82f6','#dc2626','#16a34a','#7c3aed','#0e7490','#f59e0b'],
+  ['#f8fafc','#475569','#f0f0dd','#dbeafe','#bfdbfe','#fee2e2','#dcfce7','#ede9fe','#cffafe','#fef3c7'],
+  ['#e2e8f0','#334155','#d4d4b0','#93c5fd','#60a5fa','#fca5a5','#86efac','#c4b5fd','#67e8f9','#fcd34d'],
+  ['#cbd5e1','#1e293b','#a3a37a','#3b82f6','#2563eb','#dc2626','#16a34a','#7c3aed','#0e7490','#f59e0b'],
+  ['#94a3b8','#0f172a','#71714d','#1e40af','#1e3a8a','#991b1b','#166534','#5b21b6','#155e75','#b45309']
 ];
 
-const STANDARD_COLORS = [
-  '#dc2626', '#ef4444', '#f59e0b', '#fbbf24', '#84cc16',
-  '#22c55e', '#06b6d4', '#3b82f6', '#1e3a8a', '#7c3aed'
-];
-
-const state = {
-  docType: 'Tax Invoice', template: 'classic', taxType: 'cgst-sgst', regStatus: 'registered',
-  items: [{ desc:'', hsn:'', qty:1, rate:0, gst:18 }], details: [''],
-  business: {}, client: {}, meta: {}, bank: {}, terms:'', notes:'',
-  customText: '।। जय श्री श्याम ।।', customTextPosition: 'top',
-  customTextColor: '#d97706', customTextSize: '18px',
-  accentColor: ''
-};
-
-let history = [];
-let profiles = [];
-let editingHistoryId = null;
-let lastSyncedCompanyId = null;
-
-const $ = id => document.getElementById(id);
-const num = v => Number(v) || 0;
-const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => '₹\u00A0' + (Math.round((Number(n)||0) * 100) / 100).toLocaleString('en-IN', {maximumFractionDigits:2});
-const fmtDate = d => {
-  if (!d) return '—';
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d));
-  const dt = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(d);
-  if (isNaN(dt)) return d;
-  return dt.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
-};
+const STANDARD_COLORS = ['#dc2626','#ef4444','#f59e0b','#fbbf24','#84cc16','#22c55e','#06b6d4','#3b82f6','#1e3a8a','#7c3aed'];
 
 const STATE_NAMES = {
   '01':'J&K','02':'HP','03':'Punjab','04':'Chandigarh','05':'Uttarakhand','06':'Haryana',
@@ -855,52 +698,92 @@ const STATE_NAMES = {
   '32':'Kerala','33':'TN','34':'Puducherry','35':'A&N','36':'Telangana','37':'AP','38':'Ladakh'
 };
 
+const DOC_PREFIX = { 'Tax Invoice':'INV','Credit Note':'CN','Debit Note':'DN','Proforma Invoice':'PI','Estimate':'EST','Quotation':'QT' };
+const DOC_NO_LABEL = { 'Tax Invoice':'Invoice No.','Credit Note':'Credit Note No.','Debit Note':'Debit Note No.','Proforma Invoice':'Proforma No.','Estimate':'Estimate No.','Quotation':'Quotation No.' };
+
+/* ═══════════ STATE ═══════════ */
+const state = {
+  docType: 'Tax Invoice', template: 'classic', taxType: 'cgst-sgst', regStatus: 'registered',
+  items: [{ desc:'', hsn:'', qty:1, rate:0, gst:18 }], details: [''],
+  business: {}, client: {}, meta: {}, bank: {}, terms: '', notes: '',
+  customText: '।। जय श्री श्याम ।।', customTextPosition: 'top',
+  customTextColor: '#d97706', customTextSize: '18px',
+  accentColor: ''
+};
+
+let invHistory = [];
+let profiles = [];
+let clients = [];
+let editingHistoryId = null;
+let toastTimer = null;
+
+/* ═══════════ HELPERS ═══════════ */
+const $ = id => document.getElementById(id);
+const num = v => Number(v) || 0;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => '₹\u00A0' + (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+const fmtDate = d => {
+  if (!d) return '—';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d));
+  const dt = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(d);
+  if (isNaN(dt)) return d;
+  return dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+};
+const today = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+const deepCopy = o => JSON.parse(JSON.stringify(o));
+
+function toast(msg, cls) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (cls || '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function togglePanel(head, id) {
+  $(id).classList.toggle('hidden');
+  head.classList.toggle('collapsed');
+}
+
+function persistAll() {
+  const ok1 = LS.set('inv_profiles', profiles);
+  const ok2 = LS.set('inv_history', invHistory);
+  LS.set('inv_clients', clients);
+  if (!ok1 || !ok2) toast('Storage full ho gaya — purane invoices delete karein', 'toast-red');
+}
+
+/* ═══════════ GST / STATE ═══════════ */
 function getStateFromGSTIN(gstin) {
-  if (!gstin || typeof gstin !== 'string') return null;
-  const clean = gstin.trim().toUpperCase();
-  if (clean.length < 2) return null;
-  const code = clean.substring(0, 2);
-  if (!/^\d{2}$/.test(code)) return null;
-  const name = STATE_NAMES[code];
-  if (name) return { code: code, name: name };
-  return null;
+  if (!gstin || gstin.length < 2) return null;
+  const code = gstin.substring(0, 2);
+  if (!/^\d{2}$/.test(code) || !STATE_NAMES[code]) return null;
+  return { code, name: STATE_NAMES[code] };
 }
 
 function updateClientStateHint() {
   const el = $('cGstinStateHint');
-  if (!el) return;
-  const gstin = ($('cGstin').value || '').trim().toUpperCase();
-  if (!gstin) {
-    el.className = 'client-state-hint empty';
-    el.innerHTML = '';
-    return;
-  }
-  const info = getStateFromGSTIN(gstin);
+  const g = ($('cGstin').value || '').trim().toUpperCase();
+  if (!g) { el.className = 'client-state-hint empty'; el.innerHTML = ''; return; }
+  const info = getStateFromGSTIN(g);
   if (info) {
     el.className = 'client-state-hint success';
-    el.innerHTML = '📍 <strong>State:</strong> ' + esc(info.name) +
-                   '<br><strong>State Code:</strong> ' + info.code +
-                   (gstin.length < 15 ? ' <span style="color:#94a3b8;font-weight:500;">(' + gstin.length + '/15)</span>' : '');
+    el.innerHTML = '📍 <strong>State:</strong> ' + esc(info.name) + '<br><strong>State Code:</strong> ' + info.code +
+      (g.length < 15 ? ' <span style="color:#94a3b8;font-weight:500;">(' + g.length + '/15)</span>' : '');
   } else {
     el.className = 'client-state-hint empty';
-    el.innerHTML = gstin.length >= 2 ? '<span style="color:#94a3b8;">Enter valid GSTIN (starts with state code 01-38)</span>' : '';
+    el.innerHTML = g.length >= 2 ? '<span style="color:#94a3b8;">Valid GSTIN daalein (state code 01-38)</span>' : '';
   }
 }
 
 function updatePlaceOfSupplyHint() {
   const el = $('mPlaceHint');
-  if (!el) return;
-  const place = ($('mPlace').value || '').trim();
-  if (!place) {
-    el.className = 'client-state-hint empty';
-    el.innerHTML = '';
-    return;
-  }
-  const code = place.match(/^(\d{2})/);
-  if (code && STATE_NAMES[code[1]]) {
+  const m = (($('mPlace').value || '').trim()).match(/^(\d{2})/);
+  if (m && STATE_NAMES[m[1]]) {
     el.className = 'client-state-hint success';
-    el.innerHTML = '📍 <strong>State:</strong> ' + esc(STATE_NAMES[code[1]]) +
-                   '<br><strong>State Code:</strong> ' + code[1];
+    el.innerHTML = '📍 <strong>State:</strong> ' + esc(STATE_NAMES[m[1]]) + '<br><strong>State Code:</strong> ' + m[1];
   } else {
     el.className = 'client-state-hint empty';
     el.innerHTML = '';
@@ -909,10 +792,8 @@ function updatePlaceOfSupplyHint() {
 
 function onClientGstinInput(value) {
   const inp = $('cGstin');
-  if (inp) inp.value = (value || '').toUpperCase();
-
+  inp.value = (value || '').toUpperCase();
   updateClientStateHint();
-
   const info = getStateFromGSTIN(inp.value);
   if (info) {
     const newPlace = info.code + '-' + info.name;
@@ -923,1432 +804,869 @@ function onClientGstinInput(value) {
       setTimeout(() => $('mPlace').classList.remove('auto-filled'), 1500);
     }
   }
-
   autoTaxFromState();
   sync();
 }
 
-function lightenColor(hex, percent) {
-  if (!hex || hex.length < 7) return '#dbeafe';
-  const r = parseInt(hex.slice(1,3), 16);
-  const g = parseInt(hex.slice(3,5), 16);
-  const b = parseInt(hex.slice(5,7), 16);
-  const factor = percent / 100;
-  const nr = Math.round(r + (255 - r) * factor);
-  const ng = Math.round(g + (255 - g) * factor);
-  const nb = Math.round(b + (255 - b) * factor);
-  return '#' + [nr,ng,nb].map(x => x.toString(16).padStart(2, '0')).join('');
-}
-function isLightColor(hex) {
-  if (!hex || hex.length < 7) return false;
-  const r = parseInt(hex.slice(1,3), 16);
-  const g = parseInt(hex.slice(3,5), 16);
-  const b = parseInt(hex.slice(5,7), 16);
-  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return lum > 0.65;
-}
-function getColorName(hex) {
-  const h = (hex || '').toLowerCase();
-  if (COLOR_NAMES[h]) return COLOR_NAMES[h];
-  return 'Custom Color';
-}
-
-function buildColorGrids() {
-  const themeGrid = $('themeColorsGrid');
-  const stdGrid = $('standardColorsGrid');
-  if (!themeGrid || !stdGrid) return;
-  let themeHTML = '';
-  THEME_COLORS.forEach(row => {
-    row.forEach(color => {
-      themeHTML += '<div class="theme-swatch" data-color="' + color + '" style="background:' + color + '" onclick="applyAccentColor(\'' + color + '\')" title="' + color + '"></div>';
-    });
-  });
-  themeGrid.innerHTML = themeHTML;
-  let stdHTML = '';
-  STANDARD_COLORS.forEach(color => {
-    stdHTML += '<div class="theme-swatch" data-color="' + color + '" style="background:' + color + '" onclick="applyAccentColor(\'' + color + '\')" title="' + color + '"></div>';
-  });
-  stdGrid.innerHTML = stdHTML;
-}
-
-function updateColorPickerUI() {
-  document.querySelectorAll('.theme-swatch').forEach(el => el.classList.remove('selected'));
-  const badge = $('themeColorBadge');
-  const sw = $('tpSwatch');
-  const nameEl = $('tpColorName');
-  const hexEl = $('tpColorHex');
-
-  if (state.accentColor) {
-    const sel = document.querySelector('.theme-swatch[data-color="' + state.accentColor + '"]');
-    if (sel) sel.classList.add('selected');
-    if (sw) sw.style.background = state.accentColor;
-    if (nameEl) nameEl.textContent = getColorName(state.accentColor);
-    if (hexEl) hexEl.textContent = state.accentColor.toUpperCase();
-    if (badge) { badge.textContent = 'CUSTOM'; badge.style.background = state.accentColor; badge.style.color = isLightColor(state.accentColor) ? '#0f172a' : '#fff'; }
-  } else {
-    if (sw) sw.style.background = 'linear-gradient(135deg,#fff,#cbd5e1)';
-    if (nameEl) nameEl.textContent = 'Auto (Template Default)';
-    if (hexEl) hexEl.textContent = 'Template ki apni color';
-    if (badge) { badge.textContent = 'AUTO'; badge.style.background = '#64748b'; badge.style.color = '#fff'; }
-  }
-}
-
-function applyAccentColor(hex) {
-  state.accentColor = hex;
-  const colorInput = $('ctAccentColor');
-  if (colorInput) colorInput.value = hex;
-  updateColorPickerUI();
-  try { localStorage.setItem('invoiceState', JSON.stringify(state)); } catch (e) {}
-  render();
-  showToast('🎨 ' + getColorName(hex), 'blue');
-}
-
-function applyCustomAccent(hex) {
-  applyAccentColor(hex);
-}
-
-function resetThemeColor() {
-  state.accentColor = '';
-  updateColorPickerUI();
-  try { localStorage.setItem('invoiceState', JSON.stringify(state)); } catch (e) {}
-  render();
-  showToast('🎨 Auto theme restored', 'purple');
-}
-
-function applyAccentToPreview(preview) {
-  if (state.accentColor) {
-    const soft = lightenColor(state.accentColor, 85);
-    const txt = isLightColor(state.accentColor) ? '#0f172a' : '#fff';
-    preview.style.setProperty('--accent', state.accentColor);
-    preview.style.setProperty('--accent-soft', soft);
-    preview.style.setProperty('--accent-text', txt);
-  } else {
-    preview.style.removeProperty('--accent');
-    preview.style.removeProperty('--accent-soft');
-    preview.style.removeProperty('--accent-text');
-  }
-}
-
-function getLabels(docType) {
-  const map = {
-    'Credit Note': { title: 'Credit Note', noLabel: 'Credit Note No.', dateLabel: 'Date', detailsTitle: 'Credit Note Details', panelTitle: '📅 Credit Note Details' },
-    'Debit Note': { title: 'Debit Note', noLabel: 'Debit Note No.', dateLabel: 'Date', detailsTitle: 'Debit Note Details', panelTitle: '📅 Debit Note Details' },
-    'Proforma Invoice': { title: 'Proforma Invoice', noLabel: 'Proforma Invoice No.', dateLabel: 'Date', detailsTitle: 'Proforma Details', panelTitle: '📅 Proforma Invoice Details' },
-    'Estimate': { title: 'Estimate', noLabel: 'Estimate No.', dateLabel: 'Date', detailsTitle: 'Estimate Details', panelTitle: '📅 Estimate Details' },
-    'Quotation': { title: 'Quotation', noLabel: 'Quotation No.', dateLabel: 'Date', detailsTitle: 'Quotation Details', panelTitle: '📅 Quotation Details' }
-  };
-  return map[docType] || { title: 'Tax Invoice', noLabel: 'Invoice No.', dateLabel: 'Date', detailsTitle: 'Invoice Details', panelTitle: '📅 Invoice Details' };
-}
-
-function disableAutofill() {
-  document.querySelectorAll('input, textarea').forEach(el => {
-    el.setAttribute('autocomplete', 'new-password');
-    el.setAttribute('autocorrect', 'off');
-    el.setAttribute('autocapitalize', 'off');
-    el.setAttribute('spellcheck', 'false');
-  });
-}
-
-function showToast(msg, type) {
-  const t = $('toast');
-  t.textContent = msg;
-  t.className = 'toast' + (type ? ' toast-' + type : '');
-  t.classList.add('show');
-  if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
-}
-
-function togglePanel(head, bodyId) { const body = $(bodyId); body.classList.toggle('hidden'); head.classList.toggle('collapsed'); }
-
 function autoPanFromGstin() {
-  const gstin = $('bGstin').value.trim().toUpperCase();
-  const panField = $('bPan');
-  if (gstin.length === 15) panField.value = gstin.substring(2, 12);
-  else if (gstin.length === 0) panField.value = '';
-}
-
-function handleBizNameChange(val) {
-  const holder = $('bkHolder');
-  if (holder) {
-    const prevBizName = state.business?.name || '';
-    if (!holder.value.trim() || holder.value.trim() === prevBizName) {
-      holder.value = val;
-    }
-  }
-  sync();
-}
-
-function changeDocType() {
-  state.docType = $('docTypeSelect').value;
-  updateLabels();
-  try { localStorage.setItem('invoiceState', JSON.stringify(state)); } catch(e) {}
-  render();
-  showToast('✓ ' + state.docType, 'blue');
-}
-
-function updateLabels() {
-  const labels = getLabels(state.docType);
-  if ($('mNoLabel')) $('mNoLabel').textContent = labels.noLabel;
-  if ($('metaPanelTitle')) $('metaPanelTitle').textContent = labels.panelTitle;
-}
-
-function updateCustomBadge() {
-  const badge = $('customBadge'); if (!badge) return;
-  const pos = state.customTextPosition;
-  const map = { off: ['OFF', '#94a3b8'], top: ['TOP', '#d97706'], middle: ['MIDDLE', '#d97706'], both: ['TOP+MID', '#d97706'] };
-  if (map[pos]) { badge.textContent = map[pos][0]; badge.style.background = map[pos][1]; }
-}
-
-function sanitizeLogo(url) {
-  if (!url || typeof url !== 'string') return '';
-  if (!/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(url)) return '';
-  if (url.length > 8000000) return '';
-  return url;
-}
-
-function handleLogoUpload(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  if (file.size > 5 * 1024 * 1024) {
-    showToast('⚠️ Logo must be under 5MB', 'red');
-    e.target.value = '';
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    const clean = sanitizeLogo(ev.target.result);
-    if (!clean) { showToast('⚠️ Invalid image format or too large', 'red'); return; }
-    state.business.logo = clean;
-    updateLogoPreview();
-    try { localStorage.setItem('invoiceState', JSON.stringify(state)); } catch (err) {}
-    render();
-    showToast('✓ Logo uploaded — ab "Save Business" click karo', 'blue');
-  };
-  reader.readAsDataURL(file);
-  e.target.value = '';
-}
-
-function removeLogo() {
-  if (!state.business.logo) return;
-  if (!confirm('Remove logo?')) return;
-  state.business.logo = '';
-  updateLogoPreview();
-  try { localStorage.setItem('invoiceState', JSON.stringify(state)); } catch (err) {}
-  render();
-  showToast('🗑️ Logo removed');
-}
-
-function updateLogoPreview() {
-  const preview = $('logoPreview');
-  const removeBtn = $('removeLogoBtn');
-  if (!preview) return;
-  const logo = sanitizeLogo(state.business.logo || '');
-  preview.innerHTML = '';
-  if (logo) {
-    const img = document.createElement('img');
-    img.src = logo;
-    img.alt = 'Logo';
-    preview.appendChild(img);
-    if (removeBtn) removeBtn.style.display = 'block';
-  } else {
-    const span = document.createElement('span');
-    span.className = 'logo-placeholder';
-    span.textContent = 'No logo';
-    preview.appendChild(span);
-    if (removeBtn) removeBtn.style.display = 'none';
-  }
-}
-
-function getLogoHTML(size) {
-  const logo = sanitizeLogo((state.business && state.business.logo) || '');
-  if (!logo) return '';
-  const cls = size === 'side' ? 'inv-logo-side' : size === 'corporate' ? 'inv-logo-corporate' : 'inv-logo-img';
-  return '<img src="' + logo + '" alt="Logo" class="' + cls + '">';
-}
-
-function handleRegStatus() {
-  const status = $('regStatus').value;
-  const taxType = $('taxType');
-  const hint = $('taxHint');
-  const cGstin = $('cGstin');
-
-  if (status === 'nogst') {
-    taxType.value = 'none';
-    taxType.disabled = true;
-    taxType.style.background = '#f8fafc';
-    taxType.style.color = '#94a3b8';
-    cGstin.disabled = true;
-    cGstin.style.background = '#f8fafc';
-    hint.innerHTML = '⚪ <strong>No GST</strong> — Bill of Supply hoga. Ye tab choose karo jab aap khud unregistered ho, ya service/goods GST-exempt ho.';
-    hint.style.background = '#f1f5f9';
-    hint.style.borderLeftColor = '#64748b';
-    hint.style.color = '#334155';
-  } else if (status === 'unregistered') {
-    taxType.disabled = false;
-    taxType.style.background = '#fff';
-    taxType.style.color = '#0f172a';
-    cGstin.disabled = false;
-    cGstin.style.background = '#fff';
-    autoTaxFromState();
-  } else {
-    taxType.disabled = false;
-    taxType.style.background = '#fff';
-    taxType.style.color = '#0f172a';
-    cGstin.disabled = false;
-    cGstin.style.background = '#fff';
-    autoTaxFromState();
-  }
-  sync();
-}
-
-function handleManualTaxChange() {
-  const t = $('taxType').value;
-  const hint = $('taxHint');
-  const labels = { 'cgst-sgst': 'CGST + SGST (Intra-state)', 'igst': 'IGST (Inter-state)', 'none': 'No GST' };
-  if (t === 'none') {
-    hint.innerHTML = '⚪ <strong>No GST</strong> — koi tax nahi lagega.';
-    hint.style.background = '#f1f5f9';
-    hint.style.borderLeftColor = '#64748b';
-    hint.style.color = '#334155';
-  } else {
-    hint.innerHTML = '✏️ Manually set to <strong>' + labels[t] + '</strong>. Ye preference save ho jayegi.';
-    hint.style.background = '#eff6ff';
-    hint.style.borderLeftColor = '#3b82f6';
-    hint.style.color = '#1e40af';
-  }
-  sync();
-}
-
-function extractStateFromPlace(place) {
-  if (!place) return null;
-  const p = place.trim();
-  const codeMatch = p.match(/^(\d{2})/);
-  if (codeMatch && STATE_NAMES[codeMatch[1]]) return codeMatch[1];
-  const lower = p.toLowerCase();
-  for (const [code, name] of Object.entries(STATE_NAMES)) {
-    if (lower.includes(name.toLowerCase())) return code;
-  }
-  return null;
+  const g = $('bGstin').value;
+  if (g.length >= 12 && !$('bPan').value) $('bPan').value = g.substring(2, 12);
 }
 
 function autoTaxFromState() {
-  const status = $('regStatus').value;
-  const hint = $('taxHint');
-  const taxType = $('taxType');
-  
-  if (status === 'nogst') return;
-
-  const bizGstin = ($('bGstin').value || '').trim().toUpperCase();
-  const cliGstin = ($('cGstin').value || '').trim().toUpperCase();
-  const place = ($('mPlace').value || '').trim();
-
-  if (bizGstin.length < 2) {
-    hint.innerHTML = '💡 Apna business GSTIN daalo — tax type auto-detect karne ke liye.';
-    hint.style.background = '#fef3c7';
-    hint.style.borderLeftColor = '#f59e0b';
-    hint.style.color = '#92400e';
-    return;
-  }
-
-  const bizState = bizGstin.substring(0, 2);
-  const bizStateName = STATE_NAMES[bizState] || bizState;
-  let cliState = null, source = '';
-
-  if (status === 'registered' && cliGstin.length >= 2) {
-    cliState = cliGstin.substring(0, 2);
-    source = 'Client GSTIN';
-  } else if (place.length >= 2) {
-    cliState = extractStateFromPlace(place);
-    if (cliState) source = 'Place of Supply';
-  }
-
-  // CASH BILL LOGIC: If client state is not found (no GSTIN, no place of supply), default to CGST+SGST
-  if (!cliState) {
-    taxType.value = 'cgst-sgst';
-    hint.innerHTML = '📍 <strong>Cash Bill / Local</strong> — Defaulting to <strong>CGST + SGST</strong>.';
-    hint.style.background = '#ecfdf5';
-    hint.style.borderLeftColor = '#10b981';
-    hint.style.color = '#065f46';
-    return;
-  }
-
-  const cliStateName = STATE_NAMES[cliState] || cliState;
-  if (bizState === cliState) {
-    taxType.value = 'cgst-sgst';
-    hint.innerHTML = '📍 <strong>Same state</strong> — ' + bizStateName + ' (' + bizState + ') → ' + cliStateName + ' (' + cliState + ') <span style="color:#94a3b8;">[via ' + source + ']</span><br>✅ Auto-selected: <strong>CGST + SGST</strong>';
-    hint.style.background = '#ecfdf5';
-    hint.style.borderLeftColor = '#10b981';
-    hint.style.color = '#065f46';
-  } else {
-    taxType.value = 'igst';
-    hint.innerHTML = '📍 <strong>Different state</strong> — ' + bizStateName + ' (' + bizState + ') → ' + cliStateName + ' (' + cliState + ')<span style="color:#94a3b8;">[via ' + source + ']</span><br>✅ Auto-selected: <strong>IGST</strong>';
-    hint.style.background = '#eff6ff';
-    hint.style.borderLeftColor = '#3b82f6';
-    hint.style.color = '#1e40af';
-  }
+  if (state.regStatus === 'nogst') return;
+  const seller = ($('bGstin').value || '').substring(0, 2);
+  const m = ($('mPlace').value || '').match(/^(\d{2})/);
+  const buyer = m ? m[1] : '';
+  const t = (seller && buyer && seller !== buyer) ? 'igst' : 'cgst-sgst';
+  state.taxType = t;
+  $('taxType').value = t;
+  updateTaxHint();
 }
 
-function saveProfilesToLS() { try { localStorage.setItem('businessProfiles', JSON.stringify(profiles)); } catch (e) { showToast('⚠️ Storage full — bade logo ke liye JSON backup use karo', 'red'); } }
-
-function saveBusinessProfile() {
-  const name = $('bName').value.trim(); const gstin = $('bGstin').value.trim();
-  if (!name) { showToast('⚠️ Business Name required', 'red'); return; }
-  const logo = sanitizeLogo((state.business && state.business.logo) || '');
-  const idx = profiles.findIndex(p => p.name.toLowerCase() === name.toLowerCase() && (p.gstin || '') === gstin);
-  const profile = {
-    id: idx >= 0 ? profiles[idx].id : ('prof_' + Date.now()),
-    savedAt: new Date().toISOString(),
-    name, addr: $('bAddr').value, gstin, pan: $('bPan').value.trim(),
-    udyam: $('bUdyam').value.trim(),
-    email: $('bEmail').value.trim(), phone: $('bPhone').value.trim(), website: $('bWebsite').value.trim(), extra: $('bExtra').value,
-    logo: logo,
-    regStatus: $('regStatus').value,
-    bank: {
-      holder: $('bkHolder').value.trim() || name,
-      name: $('bkName').value, ac: $('bkAc').value,
-      ifsc: ($('bkIfsc').value || '').trim().toUpperCase(),
-      branch: $('bkBranch').value, type: $('bkType').value, upi: $('bkUpi').value
-    }
-  };
-  const extras = (logo ? ' + Logo' : '');
-  if (idx >= 0) { profiles[idx] = profile; showToast('✓ Updated (Business + Bank' + extras + ')'); } else { profiles.unshift(profile); showToast('✓ Saved (Business + Bank' + extras + ')'); }
-  
-  if (profiles.length > 50) profiles = profiles.slice(0, 50);
-  
-  saveProfilesToLS(); renderProfiles();
-}
-
-function renderProfiles() {
-  const list = $('profileList'), count = $('profileCount');
-  if (!list) return; count.textContent = profiles.length;
-  if (!profiles.length) { list.innerHTML = '<div class="history-empty"><div class="history-empty-icon">💼</div><div>No saved details</div></div>'; return; }
-  
-  list.innerHTML = profiles.map(p => {
-    const logo = sanitizeLogo(p.logo || '');
-    const logoInner = logo 
-      ? '<img src="' + logo + '" alt="Logo">'
-      : esc((p.name || '?').trim().charAt(0).toUpperCase());
-    const pid = String(p.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
-      
-    return '<div class="profile-item" role="button" tabindex="0" onclick="loadBusinessProfile(\'' + pid + '\')" onkeydown="if(event.key===\'Enter\')loadBusinessProfile(\'' + pid + '\')" title="Load ' + esc(p.name) + '">' +
-      '<div class="pi-left">' +
-        '<div class="pi-logo">' + logoInner + '</div>' +
-        '<div class="pi-name">' + esc(p.name) + '</div>' +
-      '</div>' +
-      '<button class="pi-del" onclick="event.stopPropagation(); deleteBusinessProfile(\'' + pid + '\')" title="Delete Profile">🗑️</button>' +
-    '</div>';
-  }).join('');
-}
-
-function loadBusinessProfile(id) {
-  const p = profiles.find(x => x.id === id); if (!p) return;
-  const hasData = $('bName').value.trim() || $('bGstin').value.trim();
-  const same = ($('bName').value.trim() === p.name) && ($('bGstin').value.trim() === p.gstin);
-  if (hasData && !same && !confirm('Load "' + p.name + '" (Business + Bank + Logo)?')) return;
-  $('bName').value = p.name || ''; $('bAddr').value = p.addr || '';
-  $('bGstin').value = p.gstin || ''; $('bPan').value = p.pan || '';
-  $('bUdyam').value = p.udyam || '';
-  $('bEmail').value = p.email || ''; $('bPhone').value = p.phone || '';
-  $('bWebsite').value = p.website || '';
-  $('bExtra').value = p.extra || '';
-  state.business.logo = sanitizeLogo(p.logo || '');
-  updateLogoPreview();
-  if (p.bank) {
-    $('bkHolder').value = p.bank.holder || p.name || '';
-    $('bkName').value = p.bank.name || '';
-    $('bkAc').value = p.bank.ac || '';
-    $('bkIfsc').value = p.bank.ifsc || '';
-    $('bkBranch').value = p.bank.branch || '';
-    $('bkType').value = p.bank.type || '';
-    $('bkUpi').value = p.bank.upi || '';
-    ifscLastFetched = '';
-    $('bkBranch').readOnly = !!p.bank.branch;
-    setIfscStatus('idle', '');
-  }
-  if (p.regStatus) $('regStatus').value = p.regStatus;
-  handleRegStatus();
-  sync();
-  const logoMsg = p.logo ? ' + Logo' : '';
-  showToast('✓ Loaded (Business + Bank' + logoMsg + ')', 'purple');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function deleteBusinessProfile(id) {
-  const p = profiles.find(x => x.id === id); if (!p) return;
-  if (!confirm('Delete "' + p.name + '"?')) return;
-  profiles = profiles.filter(x => x.id !== id);
-  saveProfilesToLS(); renderProfiles(); showToast('🗑️ Deleted');
-}
-
-let ifscFetchTimer = null, ifscLastFetched = '', ifscFetchAbort = null;
-function setIfscStatus(type, html) { const el = $('ifscStatus'); if (el) { el.className = 'ifsc-status ' + type; el.innerHTML = html; } }
-
-function onIfscInput(value) {
-  const ifsc = (value || '').trim().toUpperCase();
-  const branchField = $('bkBranch'); const preview = $('bankPreview');
-  if (ifscFetchTimer) clearTimeout(ifscFetchTimer);
-  if (ifscFetchAbort) { try { ifscFetchAbort.abort(); } catch(e){} }
-  if (!ifsc) { setIfscStatus('idle', ''); branchField.value = ''; branchField.readOnly = false; preview.classList.remove('show'); return; }
-  if (ifsc.length < 11) { setIfscStatus('idle', ifsc.length + '/11 — enter 11-character IFSC'); branchField.value = ''; branchField.readOnly = false; preview.classList.remove('show'); return; }
-  if (ifscLastFetched === ifsc) return;
-  setIfscStatus('loading', '<span class="spinner"></span> Fetching...'); branchField.value = '';
-  ifscFetchTimer = setTimeout(() => { fetchBranchFromIFSC(ifsc); }, 500);
-}
-
-async function fetchBranchFromIFSC(ifsc) {
-  const endpoints = [
-    { url: 'https://ifsc.razorpay.com/' + ifsc },
-    { url: 'https://corsproxy.io/?url=' + encodeURIComponent('https://ifsc.razorpay.com/' + ifsc) },
-    { url: 'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://ifsc.razorpay.com/' + ifsc) }
-  ];
-  for (const ep of endpoints) {
-    try {
-      const controller = new AbortController(); ifscFetchAbort = controller;
-      const timeout = setTimeout(() => controller.abort(), 8000);
-      const res = await fetch(ep.url, { signal: controller.signal }); clearTimeout(timeout);
-      if (!res.ok) continue;
-      let data; const text = await res.text();
-      try { data = JSON.parse(text); } catch(e) { continue; }
-      if (!data) continue;
-      const bank = data.BANK || ''; const branch = data.BRANCH || ''; const city = data.CITY || ''; const state_ = data.STATE || ''; const contact = data.CONTACT || '';
-      if (bank && branch) {
-        $('bkBranch').value = branch; if ($('bkName').value.trim() === '') $('bkName').value = bank;
-        $('bpBank').textContent = bank; $('bpBranch').textContent = branch;
-        $('bpCity').textContent = city || '—'; $('bpState').textContent = state_ || '—';
-        $('bpContact').textContent = contact || '—';
-        $('bankPreview').classList.add('show'); ifscLastFetched = ifsc;
-        setIfscStatus('success', '✓ ' + esc(bank) + ' · ' + esc(city));
-        $('bkBranch').classList.add('auto-filled');
-        $('bkBranch').readOnly = true;
-        setTimeout(() => $('bkBranch').classList.remove('auto-filled'), 2000);
-        sync(); return;
-      }
-    } catch (err) {}
-  }
-  setIfscStatus('error', '✗ Could not fetch — enter branch manually');
-  $('bkBranch').readOnly = false;
-  $('bankPreview').classList.remove('show');
-}
-
-function renderItems() {
-  const c = $('itemsContainer');
-  c.innerHTML = state.items.map((it, i) =>
-    '<div class="item-row">' +
-      '<input placeholder="Item description" value="' + esc(it.desc) + '" autocomplete="off" oninput="updateItem(' + i + ',\'desc\',this.value)">' +
-      '<input placeholder="HSN" value="' + esc(it.hsn) + '" autocomplete="off" oninput="updateItem(' + i + ',\'hsn\',this.value)">' +
-      '<input type="number" placeholder="1" value="' + it.qty + '" min="0" step="0.01" autocomplete="off" oninput="updateItem(' + i + ',\'qty\',this.value)">' +
-      '<input placeholder="Nos" value="' + esc(it.umo) + '" autocomplete="off" oninput="updateItem(' + i + ',\'umo\',this.value)">' +
-      '<input type="number" placeholder="0" value="' + it.rate + '" min="0" step="0.01" autocomplete="off" oninput="updateItem(' + i + ',\'rate\',this.value)">' +
-      '<input type="number" placeholder="18" value="' + it.gst + '" min="0" max="28" step="0.01" autocomplete="off" oninput="updateItem(' + i + ',\'gst\',this.value)">' +
-      '<button class="btn btn-ghost btn-sm" onclick="removeItem(' + i + ')">✖</button>' +
-    '</div>'
-  ).join('');
-  disableAutofill();
-}
-function updateItem(i, k, v) { state.items[i][k] = (k === 'desc' || k === 'hsn' || k === 'umo') ? v : Number(v) || 0; sync(); }
-function addItem() { state.items.push({ desc:'', hsn:'', qty:1, rate:0, gst:18 }); renderItems(); sync(); }
-function removeItem(i) { if (state.items.length === 1) state.items[0] = { desc:'', hsn:'', qty:1, rate:0, gst:18 }; else state.items.splice(i, 1); renderItems(); sync(); }
-
-function renderDetails() {
-  const c = $('detailsContainer');
-  if (!state.details || !state.details.length) state.details = [''];
-  c.innerHTML = state.details.map((d, i) =>
-    '<div class="detail-row">' +
-      '<input placeholder="e.g. Application Reference Number: NP-XXXX" value="' + esc(d) + '" autocomplete="off" oninput="updateDetail(' + i + ', this.value)">' +
-      '<button class="btn btn-ghost btn-sm" onclick="removeDetail(' + i + ')">✖</button>' +
-    '</div>'
-  ).join('');
-  disableAutofill();
-}
-function updateDetail(i, v) { state.details[i] = v; sync(); }
-function addDetail() { state.details.push(''); renderDetails(); sync(); }
-function removeDetail(i) { if (state.details.length === 1) state.details[0] = ''; else state.details.splice(i, 1); renderDetails(); sync(); }
-
-function sync() {
-  state.docType = $('docTypeSelect').value;
+function handleRegStatus() {
   state.regStatus = $('regStatus').value;
-  const existingLogo = sanitizeLogo((state.business && state.business.logo) || '');
-  state.business = {
-    name: $('bName').value, addr: $('bAddr').value, gstin: $('bGstin').value, pan: $('bPan').value,
-    udyam: $('bUdyam').value,
-    email: $('bEmail').value, phone: $('bPhone').value, website: $('bWebsite').value, extra: $('bExtra').value,
-    logo: existingLogo
-  };
-  
-  let clientName = $('cNameManual').value;
-  const selectedPartyId = $('cName').value;
-  if (!clientName && selectedPartyId && typeof syncedParties !== 'undefined') {
-    const p = syncedParties.find(x => x.id === selectedPartyId);
-    if (p) clientName = p.name;
+  if (state.regStatus === 'nogst') {
+    state.taxType = 'none';
+    $('taxType').value = 'none';
+    updateTaxHint();
+    render();
+  } else {
+    autoTaxFromState();
+    render();
   }
-
-  state.client = { name: clientName, addr: $('cAddr').value, gstin: $('cGstin').value, email: $('cEmail').value, phone: $('cPhone').value };
-  state.meta = { no: $('mNo').value, date: $('mDate').value, place: $('mPlace').value };
-  
-  const bizName = $('bName').value.trim();
-  let holderName = $('bkHolder').value.trim();
-  if (!holderName && bizName) {
-    $('bkHolder').value = bizName;
-    holderName = bizName;
-  }
-
-  state.bank = {
-    holder: holderName,
-    name: $('bkName').value, ac: $('bkAc').value,
-    ifsc: ($('bkIfsc').value || '').trim().toUpperCase(),
-    branch: $('bkBranch').value, type: $('bkType').value, upi: $('bkUpi').value
-  };
-  state.terms = $('terms').value; state.notes = $('notes').value; state.taxType = $('taxType').value;
-  state.customText = $('ctText').value; state.customTextPosition = $('ctPosition').value;
-  state.customTextColor = $('ctColor').value; state.customTextSize = $('ctSize').value;
-  try {
-    localStorage.setItem('invoiceState', JSON.stringify(state));
-  } catch (e) {
-    const light = Object.assign({}, state, { business: Object.assign({}, state.business, { logo: '' }) });
-    try { localStorage.setItem('invoiceState', JSON.stringify(light)); } catch (e2) {}
-  }
-  updateCustomBadge(); render();
 }
 
-function populateForm(s) {
-  const b = s.business || {}, c = s.client || {}, m = s.meta || {}, bk = s.bank || {};
-  $('bName').value = b.name || ''; $('bAddr').value = b.addr || '';
-  $('bGstin').value = b.gstin || ''; $('bPan').value = b.pan || '';
-  $('bUdyam').value = b.udyam || '';
-  $('bEmail').value = b.email || ''; $('bPhone').value = b.phone || '';
-  $('bWebsite').value = b.website || '';
-  $('bExtra').value = b.extra || '';
-  state.business.logo = sanitizeLogo(b.logo || '');
-  updateLogoPreview();
-  
-  if (c.name) {
-    $('cNameManual').value = c.name;
-    $('cName').value = '';
-  } else {
-    $('cNameManual').value = ''; $('cName').value = '';
-  }
+function handleManualTaxChange() {
+  state.taxType = $('taxType').value;
+  updateTaxHint();
+  render();
+}
 
-  $('cAddr').value = c.addr || '';
-  $('cGstin').value = c.gstin || ''; $('cEmail').value = c.email || ''; $('cPhone').value = c.phone || '';
-  $('mNo').value = m.no || ''; $('mDate').value = m.date || ''; $('mPlace').value = m.place || '';
-  
-  $('bkHolder').value = bk.holder || b.name || ''; 
-  $('bkName').value = bk.name || '';
-  $('bkAc').value = bk.ac || ''; $('bkIfsc').value = bk.ifsc || '';
-  $('bkBranch').value = bk.branch || ''; $('bkType').value = bk.type || ''; $('bkUpi').value = bk.upi || '';
-  $('terms').value = s.terms || ''; $('notes').value = s.notes || '';
-  $('regStatus').value = s.regStatus || 'registered';
+function updateTaxHint() {
+  const h = {
+    'cgst-sgst': '💡 Intra-state: CGST + SGST (GST rate ko dono me barabar baanta jayega).',
+    'igst': '💡 Inter-state: IGST (poora GST rate ek hi line me).',
+    'none': '💡 No GST: invoice par koi tax nahi lagega.'
+  };
+  $('taxHint').textContent = h[state.taxType] || '';
+}
 
-  const savedTaxType = s.taxType || 'cgst-sgst';
+/* ═══════════ NUMBER → WORDS (Indian) ═══════════ */
+function numToWords(n) {
+  const ones = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  const two = x => x < 20 ? ones[x] : tens[Math.floor(x / 10)] + (x % 10 ? ' ' + ones[x % 10] : '');
+  const three = x => {
+    let s = '';
+    if (x >= 100) { s += ones[Math.floor(x / 100)] + ' Hundred'; x %= 100; if (x) s += ' '; }
+    return s + (x ? two(x) : '');
+  };
+  let r = Math.floor(Math.abs(n) + 1e-9);
+  let p = Math.round((Math.abs(n) - r) * 100);
+  if (p >= 100) { r++; p = 0; }
+  if (!r && !p) return 'Zero Rupees Only';
+  let w = '';
+  const cr = Math.floor(r / 1e7), la = Math.floor((r % 1e7) / 1e5), th = Math.floor((r % 1e5) / 1e3), rest = r % 1000;
+  if (cr) w += three(cr) + ' Crore ';
+  if (la) w += two(la) + ' Lakh ';
+  if (th) w += two(th) + ' Thousand ';
+  if (rest) w += three(rest);
+  let out = w.trim() + ' Rupees';
+  if (p) out += ' and ' + two(p) + ' Paise';
+  return out + ' Only';
+}
 
-  state.docType = s.docType || 'Tax Invoice';
-  state.template = s.template || 'classic';
-  if (!VALID_TEMPLATES.includes(state.template)) state.template = 'classic';
-  state.accentColor = s.accentColor || '';
-  
-  $('templateSelect').value = state.template;
-  $('docTypeSelect').value = state.docType;
-  $('ctText').value = s.customText !== undefined ? s.customText : '।। जय श्री श्याम ।।';
-  $('ctPosition').value = s.customTextPosition || 'top';
-  $('ctColor').value = s.customTextColor || '#d97706';
-  $('ctSize').value = s.customTextSize || '18px';
-  if (state.accentColor) {
-    const ac = $('ctAccentColor'); if (ac) ac.value = state.accentColor;
-  }
+/* ═══════════ COLORS ═══════════ */
+function lightenColor(hex, percent) {
+  if (!hex || hex.length < 7) return '#dbeafe';
+  const f = percent / 100;
+  const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return '#' + c.map(v => Math.round(v + (255 - v) * f).toString(16).padStart(2, '0')).join('');
+}
+function isLightColor(hex) {
+  if (!hex || hex.length < 7) return false;
+  const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.65;
+}
+function getColorName(hex) { return COLOR_NAMES[(hex || '').toLowerCase()] || 'Custom Color'; }
+
+function buildColorGrids() {
+  const sw = c => `<div class="theme-swatch" data-c="${c}" style="background:${c}" title="${getColorName(c)}" onclick="pickColor('${c}')"></div>`;
+  $('themeColorsGrid').innerHTML = THEME_COLORS.flat().map(sw).join('');
+  $('standardColorsGrid').innerHTML = STANDARD_COLORS.map(sw).join('');
+}
+
+function updateThemeUI() {
+  const c = state.accentColor;
+  const shown = c || DEFAULT_ACCENT[state.template] || '#1e3a8a';
+  $('tpSwatch').style.background = shown;
+  $('tpColorName').textContent = c ? getColorName(c) : 'Auto (Template Default)';
+  $('tpColorHex').textContent = c ? c.toUpperCase() : 'Template ki apni color use hogi';
+  const badge = $('themeColorBadge');
+  badge.textContent = c ? 'CUSTOM' : 'AUTO';
+  badge.style.background = c ? '#3b82f6' : '#64748b';
+  document.querySelectorAll('.theme-swatch').forEach(el => el.classList.toggle('selected', el.dataset.c.toLowerCase() === (c || '').toLowerCase()));
+}
+
+function pickColor(c) {
+  state.accentColor = c;
+  $('ctAccentColor').value = c;
+  updateThemeUI();
+  render();
+}
+function applyCustomAccent(v) { pickColor(v); }
+function resetThemeColor() {
+  state.accentColor = '';
+  $('ctAccentColor').value = DEFAULT_ACCENT[state.template] || '#1e3a8a';
+  updateThemeUI();
+  render();
+}
+
+/* ═══════════ READ / WRITE FORM ═══════════ */
+function readForm() {
+  Object.assign(state.business, {
+    name: $('bName').value, addr: $('bAddr').value, gstin: $('bGstin').value.toUpperCase(),
+    pan: $('bPan').value, udyam: $('bUdyam').value, email: $('bEmail').value, phone: $('bPhone').value,
+    extra: $('bExtra').value
+  });
+  Object.assign(state.client, {
+    name: $('cNameManual').value, addr: $('cAddr').value, gstin: $('cGstin').value.toUpperCase(),
+    email: $('cEmail').value, phone: $('cPhone').value
+  });
+  Object.assign(state.meta, { no: $('mNo').value, date: $('mDate').value, place: $('mPlace').value });
+  Object.assign(state.bank, {
+    holder: $('bkHolder').value, name: $('bkName').value, ac: $('bkAc').value,
+    ifsc: $('bkIfsc').value.toUpperCase(), branch: $('bkBranch').value, type: $('bkType').value, upi: $('bkUpi').value
+  });
+  state.terms = $('terms').value;
+  state.notes = $('notes').value;
   state.customText = $('ctText').value;
   state.customTextPosition = $('ctPosition').value;
   state.customTextColor = $('ctColor').value;
   state.customTextSize = $('ctSize').value;
+  state.regStatus = $('regStatus').value;
+}
 
-  updateLabels(); updateCustomBadge(); updateColorPickerUI();
-  handleRegStatus();
-  
-  if ($('regStatus').value !== 'nogst') {
-     $('taxType').value = savedTaxType;
-  }
-  
+function fillForm() {
+  const s = state, b = s.business, c = s.client, m = s.meta, k = s.bank;
+  $('docTypeSelect').value = s.docType;
+  $('templateSelect').value = s.template;
+  $('mNoLabel').textContent = DOC_NO_LABEL[s.docType] || 'Doc No.';
+  $('metaPanelTitle').textContent = '📅 ' + s.docType + ' Details';
+
+  $('bName').value = b.name || ''; $('bAddr').value = b.addr || ''; $('bGstin').value = b.gstin || '';
+  $('bPan').value = b.pan || ''; $('bUdyam').value = b.udyam || ''; $('bEmail').value = b.email || '';
+  $('bPhone').value = b.phone || ''; $('bExtra').value = b.extra || '';
+
+  $('cName').value = '';
+  $('cNameManual').value = c.name || ''; $('cAddr').value = c.addr || ''; $('cGstin').value = c.gstin || '';
+  $('cEmail').value = c.email || ''; $('cPhone').value = c.phone || '';
+
+  $('mNo').value = m.no || ''; $('mDate').value = m.date || ''; $('mPlace').value = m.place || '';
+
+  $('bkHolder').value = k.holder || ''; $('bkName').value = k.name || ''; $('bkAc').value = k.ac || '';
+  $('bkIfsc').value = k.ifsc || ''; $('bkBranch').value = k.branch || ''; $('bkType').value = k.type || '';
+  $('bkUpi').value = k.upi || '';
+
+  $('terms').value = s.terms || ''; $('notes').value = s.notes || '';
+  $('ctText').value = s.customText; $('ctPosition').value = s.customTextPosition;
+  $('ctColor').value = s.customTextColor; $('ctSize').value = s.customTextSize;
+  $('ctAccentColor').value = s.accentColor || DEFAULT_ACCENT[s.template] || '#1e3a8a';
+
+  $('regStatus').value = s.regStatus; $('taxType').value = s.taxType;
+
+  renderItemsEditor();
+  renderDetails();
+  renderLogoPreview();
+  updateBankPreview();
   updateClientStateHint();
   updatePlaceOfSupplyHint();
+  updateTaxHint();
+  updateThemeUI();
+  renderProfiles();
+  renderHistory();
+  renderClientSelect();
+  render();
 }
 
-function calcTotals() {
-  let subtotal = 0, totalTax = 0;
-  const hsnSummary = {}; const rateSummary = {};
-  const isNone = state.taxType === 'none';
+function sync() { readForm(); render(); }
+
+/* ═══════════ AUTOSAVE ═══════════ */
+let autosaveTimer = null;
+function scheduleAutosave() {
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(autoSave, 600);
+}
+function autoSave() {
+  const hasData = state.client.name || state.items.some(i => num(i.qty) * num(i.rate) > 0);
+  if (!hasData) return;
+  if (saveToHistory(true)) {
+    $('saveStatus').textContent = '✓ Auto-saved ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  }
+}
+function setEditingId(id) {
+  editingHistoryId = id;
+  LS.set('inv_current', id);
+}
+
+/* ═══════════ PARTY (BILL TO) ═══════════ */
+function setClientFields(c) {
+  $('cNameManual').value = c.name || '';
+  $('cAddr').value = c.addr || '';
+  $('cEmail').value = c.email || '';
+  $('cPhone').value = c.phone || '';
+  $('cGstin').value = c.gstin || '';
+  if (!c.gstin) { $('mPlace').value = ''; updatePlaceOfSupplyHint(); }
+  onClientGstinInput(c.gstin || '');
+}
+function onClientNameInput(v) {
+  const typed = (v || '').trim().toLowerCase();
+  const match = clients.find(c => (c.name || '').trim().toLowerCase() === typed);
+  if (match) { setClientFields(match); return; }
+  // Naya party type ho raha hai: purane party ki detail hatao
+  if ((state.client.name || '').trim().toLowerCase() !== typed) {
+    $('cAddr').value = '';
+    $('cEmail').value = '';
+    $('cPhone').value = '';
+    $('cGstin').value = '';
+    $('mPlace').value = '';
+    updateClientStateHint();
+    updatePlaceOfSupplyHint();
+    autoTaxFromState();
+  }
+  sync();
+}
+
+/* ═══════════ EDITORS ═══════════ */
+function renderItemsEditor() {
+  $('itemsContainer').innerHTML = state.items.map((it, i) => `
+    <div class="item-row">
+      <input value="${esc(it.desc)}" placeholder="Item" oninput="updItem(${i},'desc',this.value)">
+      <input value="${esc(it.hsn)}" placeholder="HSN" oninput="updItem(${i},'hsn',this.value)">
+      <input type="number" min="0" value="${it.qty}" oninput="updItem(${i},'qty',this.value)">
+      <input type="number" min="0" step="0.01" value="${it.rate}" oninput="updItem(${i},'rate',this.value)">
+      <input type="number" min="0" step="0.5" value="${it.gst}" oninput="updItem(${i},'gst',this.value)">
+      <button class="btn-remove-logo" style="padding:4px 7px" onclick="removeItem(${i})">✖</button>
+    </div>`).join('');
+}
+function updItem(i, f, v) {
+  state.items[i][f] = (f === 'desc' || f === 'hsn') ? v : num(v);
+  render();
+}
+function addItem() {
+  state.items.push({ desc:'', hsn:'', qty:1, rate:0, gst:18 });
+  renderItemsEditor(); render();
+}
+function removeItem(i) {
+  state.items.splice(i, 1);
+  if (!state.items.length) state.items.push({ desc:'', hsn:'', qty:1, rate:0, gst:18 });
+  renderItemsEditor(); render();
+}
+
+function renderDetails() {
+  $('detailsContainer').innerHTML = state.details.map((d, i) => `
+    <div class="detail-row">
+      <input value="${esc(d)}" placeholder="e.g. Transport: Own Vehicle" oninput="state.details[${i}]=this.value;render()">
+      <button class="btn-remove-logo" style="padding:4px 7px" onclick="removeDetail(${i})">✖</button>
+    </div>`).join('');
+}
+function addDetail() { state.details.push(''); renderDetails(); render(); }
+function removeDetail(i) { state.details.splice(i, 1); renderDetails(); render(); }
+
+/* ═══════════ LOGO ═══════════ */
+function handleLogoUpload(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  if (f.size > 5 * 1024 * 1024) { toast('File 5MB se badi hai', 'toast-red'); return; }
+  const r = new FileReader();
+  r.onload = () => { state.business.logo = r.result; renderLogoPreview(); render(); };
+  r.readAsDataURL(f);
+  e.target.value = '';
+}
+function removeLogo() {
+  state.business.logo = '';
+  renderLogoPreview(); render();
+}
+function renderLogoPreview() {
+  const l = state.business.logo;
+  $('logoPreview').innerHTML = l ? `<img src="${l}" alt="logo">` : '<span class="logo-placeholder">No logo</span>';
+  $('removeLogoBtn').style.display = l ? '' : 'none';
+}
+
+/* ═══════════ IFSC ═══════════ */
+function onIfscInput(v) {
+  const code = (v || '').toUpperCase().trim();
+  const st = $('ifscStatus');
+  if (code.length < 11) {
+    st.className = 'ifsc-status idle'; st.innerHTML = '';
+    state.bank.meta = null; $('bkBranch').value = '';
+    updateBankPreview(); sync();
+    return;
+  }
+  if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(code)) {
+    st.className = 'ifsc-status error'; st.textContent = 'Invalid IFSC format';
+    return;
+  }
+  st.className = 'ifsc-status loading';
+  st.innerHTML = '<span class="spinner"></span> IFSC check ho raha hai...';
+  fetch('https://ifsc.razorpay.com/' + code)
+    .then(r => { if (!r.ok) throw new Error('nf'); return r.json(); })
+    .then(d => {
+      if ($('bkIfsc').value.toUpperCase() !== code) return;
+      $('bkBranch').value = d.BRANCH || '';
+      if (!$('bkName').value) $('bkName').value = d.BANK || '';
+      state.bank.meta = { bank: d.BANK || '', city: d.CITY || '', state: d.STATE || '', contact: d.CONTACT || '' };
+      st.className = 'ifsc-status success'; st.textContent = '✓ Valid IFSC';
+      readForm(); updateBankPreview(); render();
+    })
+    .catch(() => {
+      if ($('bkIfsc').value.toUpperCase() !== code) return;
+      st.className = 'ifsc-status error';
+      st.textContent = 'IFSC verify nahi ho paya (internet check karein)';
+      $('bkBranch').value = '';
+    });
+}
+function updateBankPreview() {
+  const mt = state.bank.meta || {};
+  const show = !!(state.bank.branch || mt.city);
+  $('bankPreview').classList.toggle('show', show);
+  $('bpBank').textContent = mt.bank || state.bank.name || '';
+  $('bpBranch').textContent = state.bank.branch || '';
+  $('bpCity').textContent = mt.city || '';
+  $('bpState').textContent = mt.state || '';
+  $('bpContact').textContent = mt.contact || '';
+}
+
+/* ═══════════ CALCULATIONS ═══════════ */
+function calc() {
+  const off = state.taxType === 'none' || state.regStatus === 'nogst';
+  const isIgst = state.taxType === 'igst';
+  const t = { rows: [], sub: 0, tax: 0, cg: 0, sg: 0, ig: 0, showGst: !off };
+  const map = {};
   state.items.forEach(it => {
-    const amt = num(it.qty) * num(it.rate);
-    const gstAmt = isNone ? 0 : amt * num(it.gst) / 100;
-    subtotal += amt; totalTax += gstAmt;
-    const hsnKey = it.hsn || '—';
-    const rateKey = Number(it.gst) || 0;
-    const key = hsnKey + '|' + rateKey;
-    if (!hsnSummary[key]) hsnSummary[key] = { hsn: hsnKey, taxable:0, rate: rateKey, cgst:0, sgst:0, igst:0, total:0 };
-    hsnSummary[key].taxable += amt;
-    if (state.taxType === 'igst') hsnSummary[key].igst += gstAmt;
-    else if (state.taxType === 'cgst-sgst') { hsnSummary[key].cgst += gstAmt/2; hsnSummary[key].sgst += gstAmt/2; }
-    hsnSummary[key].total += amt + gstAmt;
-    if (!rateSummary[rateKey]) rateSummary[rateKey] = { rate: rateKey, taxable: 0, cgst: 0, sgst: 0, igst: 0, total: 0, count: 0 };
-    rateSummary[rateKey].taxable += amt; rateSummary[rateKey].count += 1;
-    if (state.taxType === 'igst') rateSummary[rateKey].igst += gstAmt;
-    else if (state.taxType === 'cgst-sgst') { rateSummary[rateKey].cgst += gstAmt/2; rateSummary[rateKey].sgst += gstAmt/2; }
-    rateSummary[rateKey].total += gstAmt;
+    const taxable = num(it.qty) * num(it.rate);
+    const gr = off ? 0 : num(it.gst);
+    const tx = taxable * gr / 100;
+    const cg = isIgst ? 0 : tx / 2, sg = isIgst ? 0 : tx / 2, ig = isIgst ? tx : 0;
+    t.rows.push({ desc: it.desc, hsn: it.hsn, qty: it.qty, rate: num(it.rate), taxable, gr, t: tx });
+    t.sub += taxable; t.tax += tx; t.cg += cg; t.sg += sg; t.ig += ig;
+    const k = (it.hsn || '') + '|' + gr;
+    const h = map[k] || (map[k] = { hsn: it.hsn, rate: gr, taxable: 0, t: 0, cg: 0, sg: 0, ig: 0 });
+    h.taxable += taxable; h.t += tx; h.cg += cg; h.sg += sg; h.ig += ig;
   });
-  const taxable = subtotal; const beforeRound = taxable + totalTax;
-  const rounded = Math.round(beforeRound); const roundOff = rounded - beforeRound;
-  return { subtotal, taxable, totalTax, beforeRound, rounded, roundOff, hsnSummary, rateSummary };
+  t.hsn = Object.values(map);
+  t.total = t.sub + t.tax;
+  return t;
 }
 
-function numToWords(n) {
-  n = Math.round(Math.abs(n));
-  if (n === 0) return 'Zero Rupees Only';
-  const ones = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
-  const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
-  const two = x => x < 20 ? ones[x] : (tens[Math.floor(x/10)] + (x%10 ? ' ' + ones[x%10] : ''));
-  const three = x => x < 100 ? two(x) : (ones[Math.floor(x/100)] + ' Hundred' + (x%100 ? ' ' + two(x%100) : ''));
-  const convert = (n) => {
-    if (n === 0) return '';
-    if (n < 1000) return three(n);
-    const tiers = [
-      { val: 100000000000, name: 'Kharab' },
-      { val: 1000000000, name: 'Arab' },
-      { val: 10000000, name: 'Crore' },
-      { val: 100000, name: 'Lakh' },
-      { val: 1000, name: 'Thousand' }
-    ];
-    for (const t of tiers) {
-      if (n >= t.val) {
-        const q = Math.floor(n / t.val);
-        const r = n % t.val;
-        return convert(q) + ' ' + t.name + (r ? ' ' + convert(r) : '');
-      }
-    }
-    return three(n);
-  };
-  return (convert(n).trim() + ' Rupees Only').replace(/\s+/g, ' ');
+/* ═══════════ HTML PIECES ═══════════ */
+function bizBlock(withLogo, logoCls) {
+  const b = state.business;
+  const logo = withLogo && b.logo ? `<img class="${logoCls}" src="${b.logo}" alt="">` : '';
+  const bl = h => `<div class="biz-line">${h}</div>`;
+  let info = '';
+  if (b.addr) info += bl(esc(b.addr).replace(/\n/g, '<br>'));
+  const ids = [];
+  if (b.gstin) ids.push(`<strong>GSTIN:</strong> ${esc(b.gstin)}`);
+  if (b.pan) ids.push(`<strong>PAN:</strong> ${esc(b.pan)}`);
+  if (ids.length) info += bl(ids.join('<span class="sep">|</span>'));
+  if (b.udyam) info += bl(`<strong>Udyam:</strong> ${esc(b.udyam)}`);
+  const ct = [];
+  if (b.email) ct.push(`<strong>Email:</strong> ${esc(b.email)}`);
+  if (b.phone) ct.push(`<strong>Ph:</strong> ${esc(b.phone)}`);
+  if (ct.length) info += bl(ct.join('<span class="sep">|</span>'));
+  if (b.extra) info += bl(esc(b.extra).replace(/\n/g, '<br>'));
+  return `${logo}<div class="inv-biz-name">${esc(b.name) || 'Business Name'}</div><div class="inv-biz-info">${info}</div>`;
 }
 
-function buildBizInfoHTML(biz) {
-  const lines = [];
-  if (biz.addr && biz.addr.trim()) lines.push('<div class="biz-line"><strong>Reg Address:</strong> ' + esc(biz.addr).replace(/\n/g, ', ') + '</div>');
-  const contact = [];
-  if (biz.email && biz.email.trim()) contact.push('<span class="icon">📧</span> ' + esc(biz.email));
-  if (biz.phone && biz.phone.trim()) contact.push('<span class="icon">📞</span> ' + esc(biz.phone));
-  if (biz.website && biz.website.trim()) contact.push('<span class="icon">🌐</span> ' + esc(biz.website));
-  if (contact.length) lines.push('<div class="biz-line">' + contact.join('<span class="sep">·</span>') + '</div>');
-  
-  const taxLine1 = [];
-  if (biz.gstin && biz.gstin.trim()) taxLine1.push('<strong>GSTIN:</strong> ' + esc(biz.gstin));
-  if (biz.pan && biz.pan.trim()) taxLine1.push('<strong>PAN:</strong> ' + esc(biz.pan));
-  if (taxLine1.length) lines.push('<div class="biz-line">' + taxLine1.join('<span class="sep">·</span>') + '</div>');
-  
-  if (biz.udyam && biz.udyam.trim()) {
-      lines.push('<div class="biz-line"><strong>Udyam:</strong> ' + esc(biz.udyam) + '</div>');
-  }
-  
-  if (biz.extra && biz.extra.trim()) lines.push('<div class="biz-line">' + esc(biz.extra).replace(/\n/g, '<br>') + '</div>');
-  return lines.join('');
+function titleBlock() {
+  const m = state.meta;
+  const det = state.details.filter(x => x && x.trim()).map(x => `<div class="inv-detail-row">${esc(x)}</div>`).join('');
+  return `<div class="inv-title-box">
+    <div class="inv-h1">${esc(state.docType.toUpperCase())}</div>
+    <div class="inv-details-box" style="margin-top:4px">
+      <div class="inv-meta-row"><span>No.</span><span>${esc(m.no) || '—'}</span></div>
+      <div class="inv-meta-row"><span>Date</span><span>${fmtDate(m.date)}</span></div>
+      <div class="inv-meta-row"><span>Place of Supply</span><span>${esc(m.place) || '—'}</span></div>
+      ${det}
+    </div>
+  </div>`;
 }
 
-function buildCustomText(s) {
-  if (!s.customText || s.customTextPosition === 'off') return { top: '', middle: '' };
-  const style = 'color:' + s.customTextColor + ';font-size:' + s.customTextSize + ';';
-  return {
-    top: (s.customTextPosition === 'top' || s.customTextPosition === 'both') ? '<div class="custom-text-top" style="' + style + '">' + esc(s.customText) + '</div>' : '',
-    middle: (s.customTextPosition === 'middle' || s.customTextPosition === 'both') ? '<div class="custom-text-middle" style="' + style + '">' + esc(s.customText) + '</div>' : ''
-  };
-}
-
-function buildCommonBlocks(s, t) {
-  const isIGST = s.taxType === 'igst';
-  const isNone = s.taxType === 'none';
-  
-  let itemRows = s.items.map((it, i) => {
-    const amt = num(it.qty) * num(it.rate);
-    const gstAmt = isNone ? 0 : amt * num(it.gst) / 100;
-    return '<tr><td class="c">' + (i + 1) + '</td><td>' + (esc(it.desc) || '—') + '</td><td class="c">' + (esc(it.hsn) || '—') + '</td><td class="c">' + num(it.qty) + '</td>' + (s.template === 'gst' ? '<td class="c">' + esc(it.umo) + '</td>' : '') + '<td class="r">' + fmt(it.rate) + '</td><td class="c">' + num(it.gst) + '%</td><td class="r">' + fmt(amt) + '</td><td class="r">' + fmt(gstAmt) + '</td><td class="r" style="font-weight:700;">' + fmt(amt + gstAmt) + '</td></tr>';
-  }).join('');
-  
-  let taxRows = '';
-  if (s.taxType === 'cgst-sgst') taxRows = '<div class="totals-row"><span class="lbl">CGST</span><span class="amt">' + fmt(t.totalTax/2) + '</span></div><div class="totals-row"><span class="lbl">SGST</span><span class="amt">' + fmt(t.totalTax/2) + '</span></div>';
-  else if (s.taxType === 'igst') taxRows = '<div class="totals-row"><span class="lbl">IGST</span><span class="amt">' + fmt(t.totalTax) + '</span></div>';
-  
-  const hsnHead = isIGST ? '<th>HSN/SAC</th><th class="r">TAXABLE</th><th class="r">RATE</th><th class="r">IGST</th><th class="r">TOTAL</th>'
-    : isNone ? '<th>HSN/SAC</th><th class="r">TAXABLE</th><th class="r">TOTAL</th>'
-    : '<th>HSN/SAC</th><th class="r">TAXABLE</th><th class="r">RATE</th><th class="r">CGST</th><th class="r">SGST</th><th class="r">TOTAL</th>';
-    
-  const hsnRows = Object.values(t.hsnSummary).map(d => {
-    const base = '<td>' + esc(d.hsn) + '</td><td class="r">' + fmt(d.taxable) + '</td>' + (isNone ? '' : '<td class="r">' + d.rate + '%</td>');
-    if (isIGST) return '<tr>' + base + '<td class="r">' + fmt(d.igst) + '</td><td class="r" style="font-weight:700;">' + fmt(d.total) + '</td></tr>';
-    if (isNone) return '<tr>' + base + '<td class="r" style="font-weight:700;">' + fmt(d.total) + '</td></tr>';
-    return '<tr>' + base + '<td class="r">' + fmt(d.cgst) + '</td><td class="r">' + fmt(d.sgst) + '</td><td class="r" style="font-weight:700;">' + fmt(d.total) + '</td></tr>';
-  }).join('');
-
-  const hsnVals = Object.values(t.hsnSummary);
-  const sum = k => hsnVals.reduce((a, d) => a + (d[k] || 0), 0);
-  const tStyle = 'font-weight:800;border-top:1.5px solid var(--accent);background:var(--accent-soft);';
-  const totCells = isIGST
-    ? '<td>TOTAL</td><td class="r">' + fmt(sum('taxable')) + '</td><td></td><td class="r">' + fmt(sum('igst')) + '</td><td class="r">' + fmt(sum('total')) + '</td>'
-    : isNone
-    ? '<td>TOTAL</td><td class="r">' + fmt(sum('taxable')) + '</td><td class="r">' + fmt(sum('total')) + '</td>'
-    : '<td>TOTAL</td><td class="r">' + fmt(sum('taxable')) + '</td><td></td><td class="r">' + fmt(sum('cgst')) + '</td><td class="r">' + fmt(sum('sgst')) + '</td><td class="r">' + fmt(sum('total')) + '</td>';
-  const hsnTotalRow = '<tr style="' + tStyle + '">' + totCells + '</tr>';
-
-  return { itemRows, taxRows, hsnHead, hsnRows: s.template === 'gst' ? hsnRows + hsnTotalRow : hsnRows };
-}
-
-function buildCompactHTML() {
-  const s = state;
-  const t = calcTotals();
-  const labels = getLabels(s.docType);
-  const isOriginal = ['Tax Invoice', 'Credit Note', 'Debit Note'].includes(s.docType);
-  const originalLabel = isOriginal ? '<div style="font-size:7.5px;font-weight:700;letter-spacing:0.8px;color:#64748b;">ORIGINAL FOR RECIPIENT</div>' : '';
-  const cText = buildCustomText(s);
-  const common = buildCommonBlocks(s, t);
-  const biz = s.business || {};
-  const cli = s.client || {};
-  const bk = s.bank || {};
-  const gstInfo = getStateFromGSTIN(cli.gstin);
-  const detailLines = (s.details || []).filter(d => d && d.trim());
-
-  const contact = [];
-  if (biz.email && biz.email.trim()) contact.push('📧 ' + esc(biz.email));
-  if (biz.phone && biz.phone.trim()) contact.push('📞 ' + esc(biz.phone));
-  if (biz.website && biz.website.trim()) contact.push('🌐 ' + esc(biz.website));
-
-  const taxParts = [];
-  if (biz.gstin && biz.gstin.trim()) taxParts.push('<strong>GSTIN:</strong> ' + esc(biz.gstin));
-  if (biz.pan && biz.pan.trim()) taxParts.push('<strong>PAN:</strong> ' + esc(biz.pan));
-
-  const bankRows = [
-    ['A/C Holder', bk.holder], ['Bank', bk.name], ['A/C No.', bk.ac], ['IFSC', bk.ifsc],
-    ['Branch', bk.branch], ['Type', bk.type], ['UPI', bk.upi]
-  ].filter(r => r[1]).map(r => `<div><strong>${r[0]}:</strong> ${esc(r[1])}</div>`).join('');
-
-  const roundRow = t.roundOff !== 0
-    ? `<div class="totals-row"><span class="lbl">Round Off</span><span class="amt">${t.roundOff > 0 ? '+' : ''}${fmt(t.roundOff)}</span></div>`
+function header() {
+  const tpl = state.template;
+  const avatar = tpl === 'freelancer'
+    ? `<div class="inv-avatar">${state.business.logo ? `<img src="${state.business.logo}" alt="" style="width:100%;height:100%;object-fit:cover">` : esc((state.business.name || '?').charAt(0))}</div>`
     : '';
-
-  return `
-    ${cText.top}
-    <div class="cp-head">
-      <div class="cp-head-left">
-        ${getLogoHTML('normal')}
-        <div>
-          <div class="cp-biz">${esc(biz.name) || 'Business Name'}</div>
-          ${biz.addr && biz.addr.trim() ? `<div class="cp-line"><strong>Reg Address:</strong> ${esc(biz.addr).replace(/\n/g, ', ')}</div>` : ''}
-          ${contact.length ? `<div class="cp-line">${contact.join(' &nbsp;·&nbsp; ')}</div>` : ''}
-          ${taxParts.length ? `<div class="cp-line">${taxParts.join(' &nbsp; ')}</div>` : ''}
-          ${biz.udyam && biz.udyam.trim() ? `<div class="cp-line"><strong>Udyam Reg.:</strong> ${esc(biz.udyam)}</div>` : ''}
-          ${biz.extra && biz.extra.trim() ? `<div class="cp-line">${esc(biz.extra).replace(/\n/g, '<br>')}</div>` : ''}
-        </div>
-      </div>
-      <div class="cp-title">${originalLabel}${labels.title.toUpperCase()}</div>
-    </div>
-    <div class="cp-boxes">
-      <div class="cp-client">
-        <div class="cp-client-main">
-          <div class="cp-party-label">BILL TO</div>
-          <div class="cp-box-name">${esc(cli.name) || 'Client Name'}</div>
-          ${cli.addr ? `<div class="cp-client-addr">${esc(cli.addr).replace(/\n/g, '<br>')}</div>` : ''}
-        </div>
-        <div class="cp-client-gst">
-          <div class="cp-party-label">GSTIN</div>
-          ${cli.gstin ? `<div class="cp-gstin">${esc(cli.gstin)}</div>` : '<div class="cp-client-addr">—</div>'}
-          ${gstInfo ? `<div class="cp-state">State: ${gstInfo.name}</div><div class="cp-state">State Code: ${gstInfo.code}</div>` : ''}
-        </div>
-      </div>
-      <div class="cp-box">
-        <div class="cp-box-label">Invoice Details</div>
-        <div class="cp-kv"><span>${labels.noLabel}:</span><b>${esc(s.meta.no) || '—'}</b></div>
-        <div class="cp-kv"><span>Date:</span><b>${fmtDate(s.meta.date)}</b></div>
-        ${s.meta.place ? `<div class="cp-kv"><span>Place of Supply:</span><b>${esc(s.meta.place)}</b></div>` : ''}
-        ${detailLines.map(d => `<div class="cp-kv"><span></span><b>${esc(d)}</b></div>`).join('')}
-      </div>
-    </div>
-    ${cText.middle}
-    <table class="cp-table">
-      <thead>
-        <tr>
-          <th class="c" style="width: 5%;">SR. NO.</th>
-          <th style="width: 28%;">DESCRIPTION OF GOODS/SERVICE</th>
-          <th class="c" style="width: 11%;">HSN/SAC CODE</th>
-          <th class="c" style="width: 9%;">QUANTITY</th>
-          <th class="r" style="width: 10%;">RATE</th>
-          <th class="c" style="width: 6%;">GST%</th>
-          <th class="r" style="width: 11%;">TAXABLE AMOUNT</th>
-          <th class="r" style="width: 9%;">TOTAL TAX</th>
-          <th class="r" style="width: 11%;">TOTAL AMOUNT</th>
-        </tr>
-      </thead>
-      <tbody>${common.itemRows}</tbody>
-    </table>
-    <div class="cp-bottom">
-      <div class="cp-totals">
-        <div class="totals-row"><span class="lbl">Subtotal</span><span class="amt">${fmt(t.subtotal)}</span></div>
-        <div class="totals-row"><span class="lbl">Taxable Value</span><span class="amt">${fmt(t.taxable)}</span></div>
-        ${common.taxRows}
-        ${roundRow}
-        <div class="cp-grand"><span>Grand Total</span><span>${fmt(t.rounded)}</span></div>
-      </div>
-    </div>
-    <div class="cp-words"><strong>AMOUNT IN WORDS:</strong> ${numToWords(t.rounded)}</div>
-    <table class="cp-table cp-hsn">
-      <thead><tr>${common.hsnHead}</tr></thead>
-      <tbody>${common.hsnRows}</tbody>
-    </table>
-    <div class="cp-footer">
-      <div class="cp-bank">
-        ${bankRows ? `<div class="cp-bank-title">Payment Details</div>${bankRows}` : ''}
-        ${s.terms ? `<div style="margin-top:6px;"><strong>Terms:</strong> ${esc(s.terms).replace(/\n/g, '<br>')}</div>` : ''}
-        ${s.notes ? `<div><strong>Notes:</strong> ${esc(s.notes)}</div>` : ''}
-      </div>
-      <div class="cp-sign">
-        <div>For ${esc(biz.name || '')}</div>
-        <div class="cp-sign-space"></div>
-        <div class="cp-sign-line">Authorized Signatory</div>
-      </div>
-    </div>
-  `;
+  const logoCls = tpl === 'corporate' ? 'inv-logo-corporate' : 'inv-logo-img';
+  return `<div class="inv-header">${avatar}<div style="flex:1;min-width:0">${bizBlock(tpl !== 'freelancer', logoCls)}</div>${titleBlock()}</div>`;
 }
 
-function render() {
-  const preview = $('invoicePreview');
-  if (!preview) return;
-  
-  preview.className = 'invoice-a4 tpl tpl-' + state.template;
-  applyAccentToPreview(preview);
-  
-  const t = calcTotals();
-  const labels = getLabels(state.docType);
-  const isOriginal = ['Tax Invoice', 'Credit Note', 'Debit Note'].includes(state.docType);
-  const originalLabel = isOriginal ? `<div style="font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:0.75;margin-bottom:2px;">ORIGINAL FOR RECIPIENT</div>` : '';
-  
-  const cText = buildCustomText(state);
-  const common = buildCommonBlocks(state, t);
-  
-  const bizInfoHTML = buildBizInfoHTML(state.business);
-  const logoHTML = getLogoHTML('normal');
-  const logoSideHTML = getLogoHTML('side');
-  
-  let bankHTML = '';
-  if (state.bank?.name || state.bank?.ac || state.bank?.ifsc) {
-    bankHTML = `<h4>Bank Details</h4>
-    ${state.bank.name ? `<div class="kv"><strong>Bank:</strong> ${esc(state.bank.name)}</div>` : ''}
-    ${state.bank.ac ? `<div class="kv"><strong>Ac No:</strong> ${esc(state.bank.ac)}</div>` : ''}
-    ${state.bank.ifsc ? `<div class="kv"><strong>IFSC:</strong> ${esc(state.bank.ifsc)}</div>` : ''}
-    ${state.bank.branch ? `<div class="kv"><strong>Branch:</strong> ${esc(state.bank.branch)}</div>` : ''}
-    ${state.bank.upi ? `<div class="kv"><strong>UPI:</strong> ${esc(state.bank.upi)}</div>` : ''}`;
-  }
-
-  const footerHTML = `
-    <div class="footer-grid">
-      <div>${bankHTML}</div>
+function clientBlock() {
+  const c = state.client;
+  const info = getStateFromGSTIN(c.gstin);
+  const gstinBlock = c.gstin ? `<div>
+      <div class="bill-to-gstin-label">GSTIN</div>
+      <div class="bill-to-gstin-value">${esc(c.gstin)}</div>
+      ${info ? `<div class="bill-to-gstin-state"><strong>State:</strong> ${esc(info.name)} (${info.code})</div>` : ''}
+    </div>` : '';
+  return `<div class="inv-party">
+    <div class="inv-party-label">Bill To</div>
+    <div class="bill-to-wrap ${c.gstin ? 'has-gstin' : ''}">
       <div>
-        <h4>Terms & Conditions</h4>
-        <p>${esc(state.terms).replace(/\n/g, '<br>') || '—'}</p>
-        ${state.notes ? `<p style="margin-top:4px;"><strong>Notes:</strong> ${esc(state.notes)}</p>` : ''}
+        <div class="inv-party-name">${esc(c.name) || '—'}</div>
+        <div class="inv-party-info">${esc(c.addr).replace(/\n/g, '<br>')}${c.email ? '<br>Email: ' + esc(c.email) : ''}${c.phone ? '<br>Ph: ' + esc(c.phone) : ''}</div>
       </div>
+      ${gstinBlock}
     </div>
-    <div class="sign-area">
-      <div style="font-size:10px;color:var(--muted);">For ${esc(state.business.name || '')}</div>
-      <div style="height:40px;"></div>
-      <div class="sign-line">Authorized Signatory</div>
+  </div>`;
+}
+
+function standardBoxes() {
+  const c = state.client, m = state.meta;
+  const rows = [['No.', m.no], ['Date', fmtDate(m.date)], ['Place of Supply', m.place]];
+  return `<div class="inv-boxes">
+    <div class="inv-box">
+      <div class="inv-box-label">Bill To</div>
+      <div style="font-weight:700">${esc(c.name) || '—'}</div>
+      <div style="color:#475569">${esc(c.addr).replace(/\n/g, '<br>')}</div>
+      ${c.gstin ? `<div>GSTIN: <strong>${esc(c.gstin)}</strong></div>` : ''}
     </div>
-  `;
-
-  const totalsBox = `
-    <div class="totals-wrap">
-      <div class="totals-box">
-        <div class="totals-row subtotal"><span class="lbl">Subtotal</span><span class="amt">${fmt(t.subtotal)}</span></div>
-        <div class="totals-row"><span class="lbl">Taxable Value</span><span class="amt">${fmt(t.taxable)}</span></div>
-        ${common.taxRows}
-        ${t.roundOff !== 0 ? `<div class="totals-row"><span class="lbl">Round Off</span><span class="amt">${t.roundOff > 0 ? '+' : ''}${fmt(t.roundOff)}</span></div>` : ''}
-        <div class="totals-row grand"><span class="lbl">Grand Total</span><span class="amt">${fmt(t.rounded)}</span></div>
-      </div>
+    <div class="inv-box">
+      <div class="inv-box-label">Invoice Details</div>
+      ${rows.map(r => `<div class="inv-box-detail-row"><span class="lbl">${r[0]}</span><span class="val">${esc(r[1]) || '—'}</span></div>`).join('')}
     </div>
-  `;
+  </div>`;
+}
 
-  const wordsBox = `<div class="words-box"><strong>AMOUNT IN WORDS:</strong> ${numToWords(t.rounded)}</div>`;
-  
-  // Details box: sirf non-empty lines dikhengi, aur box tabhi bane jab kuch ho
-  const isGst = state.template === 'gst';
-  const detailLines = (state.details || []).filter(d => d && d.trim());
-  const detailsHTML = detailLines.map(d => `<div style="font-size:10.5px; font-weight:700; color:var(--text); text-align:right; margin-top:2px;">${esc(d)}</div>`).join('');
-  const extraBoxHTML = (isGst && detailLines.length)
-    ? `<div class="inv-extra-box">${detailLines.map(d => `<div class="inv-extra-line">${esc(d)}</div>`).join('')}</div>`
-    : '';
+function itemsTable(t) {
+  const g = t.showGst;
+  const head = `<tr><th class="c" style="width:5%">#</th><th>Description</th><th class="c">HSN/SAC</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Taxable</th>${g ? '<th class="c">GST%</th><th class="r">GST</th>' : ''}<th class="r">Amount</th></tr>`;
+  const body = t.rows.map((r, i) => `<tr>
+      <td class="c">${i + 1}</td>
+      <td>${esc(r.desc)}</td>
+      <td class="c">${esc(r.hsn)}</td>
+      <td class="r">${num(r.qty)}</td>
+      <td class="r">${fmt(r.rate)}</td>
+      <td class="r">${fmt(r.taxable)}</td>
+      ${g ? `<td class="c">${r.gr}%</td><td class="r">${fmt(r.t)}</td>` : ''}
+      <td class="r">${fmt(r.taxable + r.t)}</td>
+    </tr>`).join('') || `<tr><td colspan="9" style="text-align:center;color:#94a3b8;padding:14px">Koi item nahi hai</td></tr>`;
+  return `<table class="inv-table"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+}
 
-  const gstInfo = getStateFromGSTIN(state.client.gstin);
-  
-  // Layout: Left = Bill To, Middle = GSTIN, Right = Invoice No / Date / Place of Supply
-  // Niche full-width details box
-  const clientHTMLGst = `
-    <div style="display: flex; justify-content: space-between; align-items: stretch; width: 100%; margin-bottom: 12px; gap: 15px;">
-      <!-- Left Column: Address -->
-      <div style="flex: 1.2;">
-        <div class="inv-party-label">BILL TO</div>
-        <div class="inv-party-name" style="font-size: 14px; margin-bottom: 4px;">${esc(state.client.name) || 'Client Name'}</div>
-        <div class="inv-party-info">
-          ${state.client.addr ? `<div>${esc(state.client.addr).replace(/\n/g, '<br>')}</div>` : ''}
-        </div>
-      </div>
-      <!-- Middle Column: GSTIN -->
-      <div style="width: 25%; padding-top: 15px;">
-        <div class="bill-to-gstin-label" style="font-size: 8.5px;">GSTIN</div>
-        <div class="bill-to-gstin-value" style="font-size: 11px; font-weight: 700;">${state.client.gstin ? esc(state.client.gstin) : 'NULL'}</div>
-        ${gstInfo ? `
-          <div class="bill-to-gstin-state" style="font-size: 9.5px; margin-top: 2px;">State: <strong>${gstInfo.name}</strong></div>
-          <div class="bill-to-gstin-state" style="font-size: 9.5px;">State Code: <strong>${gstInfo.code}</strong></div>
-        ` : ''}
-      </div>
-      <!-- Right Column: Invoice Details -->
-      <div style="width: 35%;" class="inv-details-box">
-        <div class="inv-details-title" style="font-size: 13px; font-weight: 800; margin-bottom: 6px; text-align: right;">Invoice Details</div>
-        <div class="inv-meta-row"><span>${labels.noLabel}:</span><span>${esc(state.meta.no) || '—'}</span></div>
-        <div class="inv-meta-row"><span>Date:</span><span>${fmtDate(state.meta.date)}</span></div>
-        <div class="inv-meta-row"><span>Place of Supply:</span><span>${esc(state.meta.place) || '—'}</span></div>
-      </div>
-    </div>
-    ${extraBoxHTML}
-  `;
-
-  const clientHTMLOrig = `
-    <div style="display: flex; justify-content: space-between; align-items: stretch; width: 100%; margin-bottom: 12px; gap: 15px;">
-      <div style="flex: 1.2;">
-        <div class="inv-party-label">BILL TO</div>
-        <div class="inv-party-name" style="font-size: 14px; margin-bottom: 4px;">${esc(state.client.name) || 'Client Name'}</div>
-        <div class="inv-party-info">
-          ${state.client.addr ? `<div>${esc(state.client.addr).replace(/\n/g, '<br>')}</div>` : ''}
-        </div>
-      </div>
-      <div style="width: 25%; padding-top: 15px;">
-        <div class="bill-to-gstin-label" style="font-size: 8.5px;">GSTIN</div>
-        <div class="bill-to-gstin-value" style="font-size: 11px; font-weight: 700;">${state.client.gstin ? esc(state.client.gstin) : 'NULL'}</div>
-        ${gstInfo ? `
-          <div class="bill-to-gstin-state" style="font-size: 9.5px; margin-top: 2px;">State: <strong>${gstInfo.name}</strong></div>
-          <div class="bill-to-gstin-state" style="font-size: 9.5px;">State Code: <strong>${gstInfo.code}</strong></div>
-        ` : ''}
-      </div>
-      <div style="width: 35%;" class="inv-details-box">
-        <div class="inv-details-title" style="font-size: 13px; font-weight: 800; margin-bottom: 6px; text-align: right;">Invoice Details</div>
-        <div class="inv-meta-row"><span style="color:var(--muted);">${labels.noLabel}:</span><span style="font-weight:700;">${esc(state.meta.no) || '—'}</span></div>
-        <div class="inv-meta-row"><span style="color:var(--muted);">Date:</span><span style="font-weight:700;">${fmtDate(state.meta.date)}</span></div>
-        ${detailsHTML}
-        ${state.meta.place ? `<div class="inv-meta-row" style="margin-top:4px;"><span style="color:var(--muted);">Place of Supply:</span><span style="font-weight:700;">${esc(state.meta.place)}</span></div>` : ''}
-      </div>
-    </div>
-  `;
-  const clientHTML = isGst ? clientHTMLGst : clientHTMLOrig;
-
-  const tableHeadersGst = `
-    <tr>
-      <th class="c" style="width: 5%;">SR. NO.</th>
-      <th style="width: 24%;">DESCRIPTION OF GOODS/SERVICE</th>
-      <th class="c" style="width: 11%;">HSN/SAC CODE</th>
-      <th class="c" style="width: 10%; white-space: nowrap;">QUANTITY</th>
-      <th class="c" style="width: 6%;">UMO</th>
-      <th class="r" style="width: 9%;">RATE</th>
-      <th class="c" style="width: 6%;">GST%</th>
-      <th class="r" style="width: 10%;">TAXABLE AMOUNT</th>
-      <th class="r" style="width: 9%;">TOTAL TAX</th>
-      <th class="r" style="width: 10%;">TOTAL AMOUNT</th>
-    </tr>
-  `;
-
-  const tableHeadersOrig = `
-    <tr>
-      <th class="c" style="width: 5%;">SR. NO.</th>
-      <th style="width: 30%;">DESCRIPTION OF GOODS/SERVICE</th>
-      <th class="c" style="width: 12%;">HSN/SAC CODE</th>
-      <th class="c" style="width: 10%;">QUANTITY</th>
-      <th class="r" style="width: 12%;">RATE</th>
-      <th class="c" style="width: 8%;">GST%</th>
-      <th class="r" style="width: 12%;">TAXABLE AMOUNT</th>
-      <th class="r" style="width: 11%;">TOTAL TAX</th>
-      <th class="r" style="width: 12%;">TOTAL AMOUNT</th>
-    </tr>
-  `;
-  const tableHeadersHTML = isGst ? tableHeadersGst : tableHeadersOrig;
-
-  const hsnSummaryHTML = `
-    <div class="rate-summary-title" style="margin-top:15px; margin-bottom: 6px;">HSN SUMMARY</div>
-    <table class="gst-lite-hsn-table">
-      <thead><tr>${common.hsnHead}</tr></thead>
-      <tbody>${common.hsnRows}</tbody>
-    </table>
-  `;
-
-  const summaryBlock = isGst
-    ? totalsBox + wordsBox + hsnSummaryHTML
-    : wordsBox + totalsBox + hsnSummaryHTML;
-
-  let html = '';
-
-  if (state.template === 'classic') {
-    html = `
-      ${cText.top}
-      <div class="inv-header">
-        <div style="display:flex;gap:14px;align-items:center;">
-          ${logoHTML}
-          <div>
-            <div class="inv-biz-name">${esc(state.business.name) || 'Business Name'}</div>
-            <div class="inv-biz-info">${bizInfoHTML}</div>
-          </div>
-        </div>
-        <div class="inv-title-box"><div class="inv-h1">${originalLabel}${labels.title.toUpperCase()}</div></div>
-      </div>
-      ${clientHTML}
-      ${cText.middle}
-      <table class="inv-table">
-        <thead>${tableHeadersHTML}</thead>
-        <tbody>${common.itemRows}</tbody>
-      </table>
-      ${summaryBlock}
-      ${footerHTML}
-    `;
-  } else if (state.template === 'modern') {
-    html = `
-      <div class="inv-wrap">
-        <div class="inv-side">
-          ${logoSideHTML}
-          <div class="inv-biz-name">${esc(state.business.name) || 'Business Name'}</div>
-          <p>${esc(state.business.addr).replace(/\n/g, '<br>')}</p>
-          <h4>Contact</h4><p>${esc(state.business.email)}<br>${esc(state.business.phone)}<br>${esc(state.business.website || '')}</p>
-          <h4>Tax Info</h4><p>GSTIN: ${esc(state.business.gstin) || '—'}</p>
-        </div>
-        <div class="inv-main">
-          ${cText.top}
-          <div class="inv-header">
-            <div><div class="inv-h1">${originalLabel}${labels.title.toUpperCase()}</div><div style="font-size:10px;color:#64748b;margin-top:4px;">#${esc(state.meta.no) || '—'}</div></div>
-            <div style="text-align:right;font-size:10px;">
-              <div><strong>Date:</strong> ${fmtDate(state.meta.date)}</div>
-              ${state.meta.place ? `<div><strong>Place:</strong> ${esc(state.meta.place)}</div>` : ''}
-            </div>
-          </div>
-          ${clientHTML}
-          ${cText.middle}
-          <table class="inv-table">
-            <thead>${tableHeadersHTML}</thead>
-            <tbody>${common.itemRows}</tbody>
-          </table>
-          ${summaryBlock}${footerHTML}
-        </div>
-      </div>
-    `;
-  } else if (state.template === 'minimal') {
-    html = `
-      ${cText.top}
-      <div class="inv-header">
-        <div><div class="inv-h1">${originalLabel}${labels.title.toUpperCase()}</div><div class="inv-biz-name" style="margin-top:6px;">${esc(state.business.name)}</div><div class="inv-biz-info">${bizInfoHTML}</div></div>
-        <div style="text-align:right;font-size:10px;"><div><strong>#${esc(state.meta.no)}</strong></div><div>${fmtDate(state.meta.date)}</div>${state.meta.place ? `<div>${esc(state.meta.place)}</div>` : ''}</div>
-      </div>
-      ${clientHTML}
-      ${cText.middle}
-      <table class="inv-table">
-        <thead>${tableHeadersHTML}</thead>
-        <tbody>${common.itemRows}</tbody>
-      </table>
-      ${summaryBlock}${footerHTML}
-    `;
-  } else if (state.template === 'gst') {
-    html = `
-      ${cText.top}
-      <div class="inv-header">
-        <div style="display:flex;gap:14px;align-items:center;">${logoHTML}<div><div class="inv-biz-name">${esc(state.business.name)}</div><div class="inv-biz-info">${bizInfoHTML}</div></div></div>
-        <div class="inv-title-box"><div class="inv-h1">${originalLabel}${labels.title.toUpperCase()}</div></div>
-      </div>
-      ${clientHTML}
-      ${cText.middle}
-      <table class="inv-table">
-        <thead>${tableHeadersHTML}</thead>
-        <tbody>${common.itemRows}</tbody>
-      </table>
-      ${summaryBlock}${footerHTML}
-    `;
-  } else if (state.template === 'corporate') {
-    html = `
-      <div class="inv-header">
-        <div><div class="inv-biz-name">${esc(state.business.name)}</div><div class="inv-biz-info">${bizInfoHTML}</div></div>
-        <div class="inv-title-box"><div class="inv-h1">${originalLabel}${labels.title.toUpperCase()}</div></div>
-      </div>
-      ${cText.top}
-      ${clientHTML}
-      ${cText.middle}
-      <table class="inv-table">
-        <thead>${tableHeadersHTML}</thead>
-        <tbody>${common.itemRows}</tbody>
-      </table>
-      ${summaryBlock}${footerHTML}
-    `;
-  } else if (state.template === 'compact') {
-    html = buildCompactHTML();
-  } else if (state.template === 'compact-legacy') {
-    html = `
-      ${cText.top}
-      <div class="inv-header">
-        <div><div class="inv-biz-name">${esc(state.business.name)}</div><div class="inv-biz-info">${bizInfoHTML}</div></div>
-        <div style="text-align:right;"><div class="inv-h1">${originalLabel}${labels.title.toUpperCase()}</div><div style="font-size:10px;margin-top:2px;">#${esc(state.meta.no)}</div></div>
-      </div>
-      ${clientHTML}
-      ${cText.middle}
-      <table class="inv-table">
-        <thead>${tableHeadersHTML}</thead>
-        <tbody>${common.itemRows}</tbody>
-      </table>
-      ${summaryBlock}${footerHTML}
-    `;
-  } else if (state.template === 'rounded') {
-    html = `
-      ${cText.top}
-      <div class="inv-header">
-        <div style="display:flex;gap:14px;align-items:center;">${logoHTML}<div><div class="inv-biz-name">${esc(state.business.name)}</div><div class="inv-biz-info">${bizInfoHTML}</div></div></div>
-        <div style="text-align:right;"><div class="inv-h1">${originalLabel}${labels.title.toUpperCase()}</div></div>
-      </div>
-      ${clientHTML}
-      ${cText.middle}
-      <table class="inv-table">
-        <thead>${tableHeadersHTML}</thead>
-        <tbody>${common.itemRows}</tbody>
-      </table>
-      ${summaryBlock}${footerHTML}
-    `;
-  } else if (state.template === 'gst-detailed') {
-    const rateCards = Object.values(t.rateSummary).map(r => `
-      <div class="rate-card"><div class="r-label">GST ${r.rate}%</div><div class="r-value">${fmt(r.taxable)}</div><div class="r-tax">Tax: ${fmt(r.cgst + r.sgst + r.igst)}</div></div>
-    `).join('');
-    html = `
-      ${cText.top}
-      <div class="inv-header">
-        <div><div class="inv-biz-name">${esc(state.business.name)}</div><div class="inv-biz-info">${bizInfoHTML}</div></div>
-        <div style="text-align:right;"><div class="inv-h1">${originalLabel}${labels.title.toUpperCase()}</div></div>
-      </div>
-      <div class="gst-info-bar">
-        <div class="item"><span class="lbl">Invoice No:</span><span class="val">${esc(state.meta.no)}</span></div>
-        <div class="item"><span class="lbl">Date:</span><span class="val">${fmtDate(state.meta.date)}</span></div>
-        ${state.meta.place ? `<div class="item"><span class="lbl">Place:</span><span class="val">${esc(state.meta.place)}</span></div>` : ''}
-      </div>
-      ${clientHTML}
-      ${cText.middle}
-      <table class="inv-table">
-        <thead>${tableHeadersHTML}</thead>
-        <tbody>${common.itemRows}</tbody>
-      </table>
-      <div class="rate-summary-title">Tax Rate Summary</div>
-      <div class="rate-summary-grid">${rateCards}</div>
-      ${summaryBlock}${footerHTML}
-    `;
-  } else if (state.template === 'gst-lite') {
-    html = `
-      ${cText.top}
-      <div class="inv-header">
-        <div><div class="inv-biz-name">${esc(state.business.name)}</div><div class="inv-biz-info">${bizInfoHTML}</div></div>
-        <div style="text-align:right;"><div class="inv-h1">${originalLabel}${labels.title.toUpperCase()}</div></div>
-      </div>
-      ${clientHTML}
-      ${cText.middle}
-      <table class="inv-table">
-        <thead>${tableHeadersHTML}</thead>
-        <tbody>${common.itemRows}</tbody>
-      </table>
-      ${summaryBlock}${footerHTML}
-    `;
-  } else if (state.template === 'standard') {
-    html = `
-      ${cText.top}
-      <div class="inv-header">
-        <div><div class="inv-biz-name">${esc(state.business.name)}</div><div class="inv-biz-info">${bizInfoHTML}</div></div>
-        <div style="text-align:right;"><div class="inv-h1">${originalLabel}${labels.title.toUpperCase()}</div></div>
-      </div>
-      <div class="inv-boxes">
-        <div class="inv-box">
-          <div class="inv-box-label">BILL TO</div>
-          <div class="inv-party-name">${esc(state.client.name)}</div>
-          <div class="inv-party-info">${esc(state.client.addr)}<br>${state.client.gstin ? 'GSTIN: ' + esc(state.client.gstin) : ''}</div>
-        </div>
-        <div class="inv-box">
-          <div class="inv-box-label">INVOICE DETAILS</div>
-          <div class="inv-box-detail-row"><span class="lbl">${labels.noLabel}:</span><span class="val">${esc(state.meta.no)}</span></div>
-          <div class="inv-box-detail-row"><span class="lbl">Date:</span><span class="val">${fmtDate(state.meta.date)}</span></div>
-          ${state.meta.place ? `<div class="inv-box-detail-row"><span class="lbl">Place of Supply:</span><span class="val">${esc(state.meta.place)}</span></div>` : ''}
-        </div>
-      </div>
-      ${extraBoxHTML}
-      ${cText.middle}
-      <table class="inv-table">
-        <thead>${tableHeadersHTML}</thead>
-        <tbody>${common.itemRows}</tbody>
-      </table>
-      ${summaryBlock}${footerHTML}
-    `;
-  } else if (state.template === 'freelancer') {
-    const avatarText = (state.business.name || 'F').charAt(0).toUpperCase();
-    html = `
-      ${cText.top}
-      <div class="inv-header">
-        <div class="inv-avatar">${logoHTML ? logoHTML : avatarText}</div>
-        <div style="flex:1;"><div class="inv-biz-name">${esc(state.business.name)}</div><div class="inv-biz-info">${bizInfoHTML}</div></div>
-        <div style="text-align:right;"><div class="inv-h1">${originalLabel}${labels.title.toUpperCase()}</div></div>
-      </div>
-      ${clientHTML}
-      ${cText.middle}
-      <table class="inv-table">
-        <thead>${tableHeadersHTML}</thead>
-        <tbody>${common.itemRows}</tbody>
-      </table>
-      ${summaryBlock}${footerHTML}
-    `;
-  } else if (state.template === 'premium-hsn') {
-    html = `
-      ${cText.top}
-      <div class="inv-header">
-        <div><div class="inv-biz-name">${esc(state.business.name)}</div><div class="inv-biz-info">${bizInfoHTML}</div></div>
-        <div style="text-align:right;"><div class="inv-h1">${originalLabel}${labels.title.toUpperCase()}</div></div>
-      </div>
-      ${clientHTML}
-      ${cText.middle}
-      <table class="inv-table">
-        <thead>${tableHeadersHTML}</thead>
-        <tbody>${common.itemRows}</tbody>
-      </table>
-      ${summaryBlock}${footerHTML}
-    `;
-  } else if (state.template === 'structured') {
-    html = `
-      ${cText.top}
-      <div class="header">
-        <div class="biz-details" style="flex:1;"><div class="biz-name">${esc(state.business.name)}</div>${bizInfoHTML}</div>
-        <div class="inv-title">${originalLabel}${labels.title.toUpperCase()}</div>
-        <div style="flex:1;"></div>
-      </div>
-      <div class="bill-section">
-        <div class="bill-left">
-          <strong>BILL TO:</strong><div>${esc(state.client.name)}</div><div>${esc(state.client.addr).replace(/\n/g, '<br>')}</div>
-          ${state.client.gstin ? `<div>GSTIN: ${esc(state.client.gstin)}</div>` : ''}
-        </div>
-        <div class="bill-right">
-          <div class="inv-details-title">DETAILS</div>
-          <div class="meta-row"><span>${labels.noLabel}:</span><span>${esc(state.meta.no)}</span></div>
-          <div class="meta-row"><span>Date:</span><span>${fmtDate(state.meta.date)}</span></div>
-          ${state.meta.place ? `<div class="meta-row"><span>Place:</span><span>${esc(state.meta.place)}</span></div>` : ''}
-        </div>
-      </div>
-      ${extraBoxHTML}
-      ${cText.middle}
-      <table class="items-table">
-        <thead>${tableHeadersHTML}</thead>
-        <tbody>${common.itemRows}</tbody>
-      </table>
-      <div class="bottom-grid">
-        <div class="bottom-left">
-          <div class="sec-title">Terms & Conditions</div><div>${esc(state.terms).replace(/\n/g, '<br>') || '—'}</div>
-          ${state.notes ? `<div class="sec-title">Notes</div><div>${esc(state.notes).replace(/\n/g, '<br>')}</div>` : ''}
-        </div>
-        <div class="bottom-mid">
-          <div class="tot-row"><span>Subtotal</span><span>${fmt(t.subtotal)}</span></div>
-          <div class="tot-row"><span>Taxable Value</span><span>${fmt(t.taxable)}</span></div>
-          ${common.taxRows.replace(/class="totals-row"/g, 'class="tot-row"').replace(/class="lbl"/g, '').replace(/class="amt"/g, '')}
-          ${t.roundOff !== 0 ? `<div class="tot-row"><span>Round Off</span><span>${t.roundOff > 0 ? '+' : ''}${fmt(t.roundOff)}</span></div>` : ''}
-          <div class="tot-row total"><span>Grand Total</span><span>${fmt(t.rounded)}</span></div>
-        </div>
-        <div class="bottom-right"><div class="sign-space"></div><div class="sign-line">Authorized Signatory</div></div>
-      </div>
-      <div style="margin-top:15px;font-size:9.5px;"><strong>AMOUNT IN WORDS:</strong> ${numToWords(t.rounded)}</div>
-      <div style="margin-top:15px;font-size:9.5px;display:flex;justify-content:space-between;"><div>${bankHTML}</div></div>
-    `;
+function totalsHTML(t) {
+  const row = (l, a, cls) => `<div class="totals-row ${cls || ''}"><span class="lbl">${l}</span><span class="amt">${fmt(a)}</span></div>`;
+  let h = row('Subtotal', t.sub, 'subtotal');
+  if (t.showGst) {
+    if (state.taxType === 'igst') h += row('IGST', t.ig);
+    else { h += row('CGST', t.cg); h += row('SGST', t.sg); }
   }
+  h += `<div class="totals-row grand"><span class="lbl">Grand Total</span><span class="amt">${fmt(t.total)}</span></div>`;
+  return `<div class="totals-wrap"><div class="totals-box">${h}</div></div>`;
+}
 
-  preview.innerHTML = html;
+function wordsBox(t) {
+  return `<div class="words-box"><strong>Amount in words:</strong> ${numToWords(t.total)}</div>`;
+}
+
+function hsnTable(t) {
+  const tpl = state.template;
+  const cls = tpl === 'gst' ? 'hsn-table' : tpl === 'gst-lite' ? 'gst-lite-hsn-table' : 'gst-detail-hsn';
+  const sp = state.taxType === 'igst';
+  const head = `<tr><th>HSN/SAC</th><th>Taxable</th><th>Rate</th>${sp ? '<th>IGST</th>' : '<th>CGST</th><th>SGST</th>'}<th>Total Tax</th></tr>`;
+  const body = t.hsn.map(h => `<tr>
+      <td>${esc(h.hsn) || '—'}</td>
+      <td>${fmt(h.taxable)}</td>
+      <td>${h.rate}%</td>
+      ${sp ? `<td>${fmt(h.ig)}</td>` : `<td>${fmt(h.cg)}</td><td>${fmt(h.sg)}</td>`}
+      <td>${fmt(h.t)}</td>
+    </tr>`).join('');
+  return `<div class="rate-summary-title">Tax Summary (HSN/SAC)</div><table class="${cls}"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+}
+
+function bankText() {
+  const k = state.bank;
+  return [['A/c Holder', k.holder], ['Bank', k.name], ['A/c No.', k.ac], ['IFSC', k.ifsc], ['Branch', k.branch], ['Type', k.type], ['UPI', k.upi]]
+    .filter(x => x[1]).map(x => `${x[0]}: <strong>${esc(x[1])}</strong>`).join('<br>');
+}
+
+function bankBlock() {
+  const txt = bankText();
+  return txt ? `<div><h4>Bank Details</h4><p>${txt}</p></div>` : '<div></div>';
+}
+
+function termsBlock() {
+  const t = state.terms ? `<h4>Terms & Conditions</h4><p>${esc(state.terms).replace(/\n/g, '<br>')}</p>` : '';
+  const n = state.notes ? `<h4 style="margin-top:6px">Notes</h4><p>${esc(state.notes).replace(/\n/g, '<br>')}</p>` : '';
+  return `<div>${t}${n}</div>`;
+}
+
+function signBlock() {
+  return `<div class="sign-area"><div class="sign-auth">For ${esc(state.business.name)}</div><div class="sign-line" style="margin-top:34px">Authorised Signatory</div></div>`;
+}
+
+function customText(pos) {
+  const p = state.customTextPosition;
+  if (!state.customText || p === 'off') return '';
+  const ok = pos === 'top' ? (p === 'top' || p === 'both') : (p === 'middle' || p === 'both');
+  if (!ok) return '';
+  return `<div class="${pos === 'top' ? 'custom-text-top' : 'custom-text-middle'}" style="color:${state.customTextColor};font-size:${state.customTextSize}">${esc(state.customText)}</div>`;
+}
+
+/* ═══════════ TEMPLATE RENDERERS ═══════════ */
+function standardDoc(t) {
+  const showHsn = ['gst', 'gst-detailed', 'gst-lite', 'premium-hsn'].includes(state.template) && t.hsn.length && t.showGst;
+  const boxes = state.template === 'standard' ? standardBoxes() : clientBlock();
+  return customText('top') + header() + boxes + itemsTable(t) + customText('middle') +
+    (showHsn ? hsnTable(t) : '') +
+    `<div style="margin-top:6px">${wordsBox(t)}${totalsHTML(t)}</div>` +
+    `<div class="footer-grid">${bankBlock()}${termsBlock()}</div>` +
+    signBlock();
+}
+
+function modernDoc(t) {
+  const b = state.business, k = state.bank;
+  const side = `<aside class="inv-side">
+      ${b.logo ? `<img class="inv-logo-side" src="${b.logo}" alt="">` : ''}
+      <div class="inv-biz-name">${esc(b.name)}</div>
+      <p>${esc(b.addr).replace(/\n/g, '<br>')}</p>
+      ${b.gstin ? `<h4>GSTIN</h4><p>${esc(b.gstin)}</p>` : ''}
+      ${b.pan ? `<h4>PAN</h4><p>${esc(b.pan)}</p>` : ''}
+      ${b.udyam ? `<h4>Udyam</h4><p>${esc(b.udyam)}</p>` : ''}
+      <h4>Contact</h4><p>${esc(b.email)}<br>${esc(b.phone)}</p>
+      ${k.ac ? `<h4>Bank</h4><p>${esc(k.name)}<br>A/c ${esc(k.ac)}<br>${esc(k.ifsc)}</p>` : ''}
+    </aside>`;
+  const main = `<div class="inv-main">
+      ${customText('top')}
+      <div class="inv-header"><div></div>${titleBlock()}</div>
+      ${clientBlock()}
+      ${itemsTable(t)}
+      ${customText('middle')}
+      ${t.showGst && t.hsn.length ? hsnTable(t) : ''}
+      <div style="margin-top:6px">${wordsBox(t)}${totalsHTML(t)}</div>
+      <div style="margin-top:auto">${termsBlock()}${signBlock()}</div>
+    </div>`;
+  return `<div class="inv-wrap">${side}${main}</div>`;
+}
+
+function structuredDoc(t) {
+  const b = state.business, c = state.client, m = state.meta;
+  const rows = t.rows.map((r, i) => `<tr>
+      <td>${i + 1}</td><td>${esc(r.desc)}</td><td>${esc(r.hsn)}</td>
+      <td class="r">${num(r.qty)}</td><td class="r">${fmt(r.rate)}</td><td class="r">${fmt(r.taxable)}</td>
+      <td class="c">${r.gr}%</td><td class="r">${fmt(r.taxable + r.t)}</td></tr>`).join('');
+  const tot = (l, a, cls) => `<div class="tot-row ${cls || ''}"><span>${l}</span><span>${fmt(a)}</span></div>`;
+  let mid = tot('Subtotal', t.sub);
+  if (t.showGst) mid += state.taxType === 'igst' ? tot('IGST', t.ig) : tot('CGST', t.cg) + tot('SGST', t.sg);
+  mid += tot('Total', t.total, 'total');
+  return `${customText('top')}
+  <div class="header">
+    <div class="biz-details">
+      <div class="biz-name">${esc(b.name)}</div>
+      ${esc(b.addr)}<br>
+      ${b.gstin ? 'GSTIN: ' + esc(b.gstin) + '<br>' : ''}
+      ${b.pan ? 'PAN: ' + esc(b.pan) + '<br>' : ''}
+      ${esc(b.phone)}${b.email ? ' | ' + esc(b.email) : ''}
+    </div>
+    <div class="inv-title">${esc(state.docType.toUpperCase())}</div>
+  </div>
+  <div class="bill-section">
+    <div class="bill-left"><strong>Bill To</strong>${esc(c.name)}<br>${esc(c.addr)}${c.gstin ? '<br>GSTIN: ' + esc(c.gstin) : ''}${c.phone ? '<br>' + esc(c.phone) : ''}</div>
+    <div class="bill-right">
+      <div class="inv-details-title">Invoice Details</div>
+      <div class="meta-row"><span>No.</span><span>${esc(m.no)}</span></div>
+      <div class="meta-row"><span>Date</span><span>${fmtDate(m.date)}</span></div>
+      <div class="meta-row"><span>Place of Supply</span><span>${esc(m.place)}</span></div>
+    </div>
+  </div>
+  <table class="items-table">
+    <thead><tr><th>#</th><th>Description</th><th>HSN</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Taxable</th><th class="c">GST%</th><th class="r">Amount</th></tr></thead>
+    <tbody>${rows}</tbody>
+    <tfoot><tr><td colspan="7" class="r">Total</td><td class="r">${fmt(t.total)}</td></tr></tfoot>
+  </table>
+  <div class="bottom-grid">
+    <div class="bottom-left">
+      <div class="sec-title">Amount in Words</div>${numToWords(t.total)}
+      ${bankText() ? `<div class="sec-title">Bank Details</div>${bankText()}` : ''}
+      ${state.terms ? `<div class="sec-title">Terms</div>${esc(state.terms).replace(/\n/g, '<br>')}` : ''}
+    </div>
+    <div class="bottom-mid">${mid}</div>
+    <div class="bottom-right"><div>For ${esc(b.name)}</div><div class="sign-space"></div><div class="sign-line">Authorised Signatory</div></div>
+  </div>
+  ${customText('middle')}`;
+}
+
+/* ═══════════ RENDER ═══════════ */
+function render() {
+  const el = $('invoicePreview');
+  el.className = 'invoice-a4 tpl tpl-' + state.template;
+  if (state.accentColor) {
+    el.style.setProperty('--accent', state.accentColor);
+    el.style.setProperty('--accent-soft', lightenColor(state.accentColor, 85));
+    el.style.setProperty('--accent-text', isLightColor(state.accentColor) ? '#111827' : '#fff');
+  } else {
+    el.removeAttribute('style');
+  }
+  const t = calc();
+  if (state.template === 'structured') el.innerHTML = structuredDoc(t);
+  else if (state.template === 'modern') el.innerHTML = modernDoc(t);
+  else el.innerHTML = standardDoc(t);
+  updateThemeUI();
+  scheduleAutosave();
+}
+
+/* ═══════════ PROFILES (Business) ═══════════ */
+function saveBusinessProfile() {
+  readForm();
+  const b = state.business;
+  if (!b.name) { toast('Business name daalo pehle', 'toast-red'); return; }
+  const rec = { id: Date.now(), name: b.name, business: deepCopy(b), bank: deepCopy(state.bank) };
+  const i = profiles.findIndex(p => p.name.toLowerCase() === b.name.toLowerCase());
+  if (i >= 0) { rec.id = profiles[i].id; profiles[i] = rec; } else profiles.unshift(rec);
+  persistAll();
+  renderProfiles();
+  toast('Business profile saved ✓');
+}
+function loadProfile(id) {
+  const p = profiles.find(x => x.id === id);
+  if (!p) return;
+  state.business = deepCopy(p.business);
+  state.bank = deepCopy(p.bank);
+  fillForm();
+  autoTaxFromState();
+  toast('Profile load ho gaya', 'toast-purple');
+}
+function deleteProfile(id, ev) {
+  ev.stopPropagation();
+  if (!confirm('Ye profile delete karein?')) return;
+  profiles = profiles.filter(p => p.id !== id);
+  persistAll(); renderProfiles();
+}
+function renderProfiles() {
+  $('profileCount').textContent = profiles.length;
+  $('profileList').innerHTML = profiles.length ? profiles.map(p => `
+    <div class="profile-item" onclick="loadProfile(${p.id})">
+      <div class="pi-left">
+        <div class="pi-logo">${p.business.logo ? `<img src="${p.business.logo}" alt="">` : esc((p.name || '?').charAt(0))}</div>
+        <div class="pi-name">${esc(p.name)}</div>
+      </div>
+      <button class="pi-del" onclick="deleteProfile(${p.id}, event)">✖</button>
+    </div>`).join('') : '<div class="history-empty">Koi profile save nahi hai</div>';
+}
+
+/* ═══════════ CLIENTS ═══════════ */
+function renderClientSelect() {
+  $('cName').innerHTML = '<option value="">-- Select Party (Or Type Below) --</option>' +
+    clients.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join('');
+}
+function onClientSelect(idx) {
+  const c = clients[idx];
+  if (c === undefined) return;
+  state.client = deepCopy(c);
+  $('cNameManual').value = c.name || '';
+  $('cAddr').value = c.addr || '';
+  $('cEmail').value = c.email || '';
+  $('cPhone').value = c.phone || '';
+  $('cGstin').value = c.gstin || '';
+  onClientGstinInput(c.gstin || '');
+  toast('Party select ho gaya', 'toast-blue');
+}
+
+/* ═══════════ HISTORY ═══════════ */
+function nextNo() {
+  const pre = DOC_PREFIX[state.docType] || 'DOC';
+  const d = new Date();
+  const fy = d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1;
+  const n = invHistory.filter(h => h.docType === state.docType).length + 1;
+  return `${pre}/${fy}-${String((fy + 1) % 100).padStart(2, '0')}/${String(n).padStart(3, '0')}`;
+}
+
+function saveToHistory(silent) {
+  readForm();
+  if (!silent && !state.items.some(i => num(i.qty) * num(i.rate) > 0)) { toast('Pehle item aur rate daalo', 'toast-red'); return false; }
+  const t = calc();
+  const data = deepCopy({
+    docType: state.docType, template: state.template, taxType: state.taxType, regStatus: state.regStatus,
+    accentColor: state.accentColor, items: state.items, details: state.details,
+    business: state.business, client: state.client, meta: state.meta, bank: state.bank,
+    terms: state.terms, notes: state.notes, customText: state.customText,
+    customTextPosition: state.customTextPosition, customTextColor: state.customTextColor, customTextSize: state.customTextSize
+  });
+  const id = editingHistoryId || Date.now();
+  const entry = { id, docType: state.docType, no: state.meta.no, date: state.meta.date, client: state.client.name, total: t.total, data };
+  const i = invHistory.findIndex(h => h.id === id);
+  if (i >= 0) invHistory[i] = entry; else invHistory.unshift(entry);
+  setEditingId(id);
+
+  if (state.client.name) {
+    const ci = clients.findIndex(c => c.name.toLowerCase() === state.client.name.toLowerCase());
+    const rec = deepCopy({ name: state.client.name, addr: state.client.addr, gstin: state.client.gstin, email: state.client.email, phone: state.client.phone });
+    if (ci >= 0) clients[ci] = rec; else clients.unshift(rec);
+    renderClientSelect();
+  }
+  persistAll();
+  renderHistory();
+  return true;
+}
+
+function dtClass(dt) {
+  if (dt === 'Credit Note') return 'credit';
+  if (dt === 'Debit Note') return 'debit';
+  if (dt === 'Proforma Invoice') return 'proforma';
+  return '';
+}
+
+function renderHistory() {
+  $('historyCount').textContent = invHistory.length;
+  $('historyList').innerHTML = invHistory.length ? invHistory.map(h => `
+    <div class="history-item ${h.id === editingHistoryId ? 'selected' : ''}" onclick="loadHistory(${h.id})">
+      <div class="hi-top">
+        <div><span class="hi-no">${esc(h.no) || '—'}</span><span class="hi-doctype ${dtClass(h.docType)}">${esc(h.docType)}</span></div>
+        <div class="hi-date">${fmtDate(h.date)}</div>
+      </div>
+      <div class="hi-client">${esc(h.client) || '—'}</div>
+      <div class="hi-bottom">
+        <span class="hi-amount">${fmt(h.total)}</span>
+        <div class="hi-actions"><button class="hi-del" onclick="deleteHistory(${h.id}, event)">🗑</button></div>
+      </div>
+    </div>`).join('') : `<div class="history-empty"><div class="history-empty-icon">📭</div>Abhi koi invoice saved nahi hai</div>`;
+}
+
+function loadHistory(id) {
+  const h = invHistory.find(x => x.id === id);
+  if (!h) return;
+  Object.assign(state, deepCopy(h.data));
+  setEditingId(id);
+  fillForm();
+  toast('Invoice load ho gaya', 'toast-blue');
+}
+
+function deleteHistory(id, ev) {
+  ev.stopPropagation();
+  if (!confirm('Ye invoice delete karein?')) return;
+  invHistory = invHistory.filter(h => h.id !== id);
+  if (editingHistoryId === id) setEditingId(null);
+  persistAll(); renderHistory();
+}
+
+/* ═══════════ ACTIONS ═══════════ */
+function changeDocType() {
+  state.docType = $('docTypeSelect').value;
+  if (editingHistoryId == null) state.meta.no = nextNo();
+  fillForm();
 }
 
 function changeTemplate() {
   state.template = $('templateSelect').value;
-  try { localStorage.setItem('invoiceState', JSON.stringify(state)); } catch(e) {}
+  LS.set('inv_prefs', { template: state.template });
+  updateThemeUI();
   render();
-  showToast('✓ Template changed', 'blue');
+}
+
+function printAndSave() {
+  if (!saveToHistory()) return;
+  window.print();
 }
 
 function loadSample() {
-  $('bName').value = 'Shree Shyam Traders'; $('bAddr').value = '123, Main Market, Jaipur, Rajasthan';
-  $('bGstin').value = '08ABCDE1234F1Z5'; $('bPan').value = 'ABCDE1234F'; $('bUdyam').value = 'UDYAM-RJ-01-0001234';
-  $('bEmail').value = 'contact@shreeshyam.com'; $('bPhone').value = '9876543210'; $('bWebsite').value = 'www.shreeshyam.com';
-  $('cNameManual').value = 'Delhi Electronics'; $('cAddr').value = '45, Nehru Place, New Delhi'; $('cGstin').value = '07XYZAB5678C1Z9';
-  $('mNo').value = 'INV-2024-001'; $('mDate').value = new Date().toISOString().split('T')[0];
-  state.items = [{ desc: 'Wireless Mouse', hsn: '8471', umo: 'Nos', qty: 2, rate: 500, gst: 18 }, { desc: 'Keyboard', hsn: '8471', umo: 'Nos', qty: 2, rate: 800, gst: 18 }];
-  state.details = ['Application Reference Number: NP-RJJAY26-16128002', 'Application Date: 23-10-2026', 'Applied Roof Top Solar Capacity (in kWp): 3KWP'];
-  renderItems(); renderDetails();
-  $('bkName').value = 'HDFC Bank'; $('bkAc').value = '1234567890123'; $('bkIfsc').value = 'HDFC0001234';
-  $('bkBranch').value = 'Jaipur Main'; $('bkHolder').value = 'Shree Shyam Traders';
-  $('terms').value = '1. Goods once sold will not be taken back.\n2. Payment due within 15 days.';
-  onClientGstinInput($('cGstin').value); sync(); showToast('⚡ Sample loaded', 'blue');
+  editingHistoryId = null;
+  state.docType = 'Tax Invoice';
+  state.business = { name: 'Sharma Traders Pvt. Ltd.', addr: 'Plot 12, Vaishali Nagar, Jaipur, Rajasthan - 302021',
+    gstin: '08ABCDE1234F1Z5', pan: 'ABCDE1234F', udyam: 'UDYAM-RJ-01-0000000',
+    email: 'info@sharmatraders.in', phone: '+91 98765 43210', extra: '', logo: '' };
+  state.client = { name: 'Gupta Enterprises', addr: 'Shop 4, MI Road, Jaipur', gstin: '08PQRSX5678G1Z2',
+    email: 'accounts@gupta.in', phone: '+91 91234 56789' };
+  state.items = [
+    { desc: 'Cotton Fabric (Roll)', hsn: '5208', qty: 10, rate: 1500, gst: 5 },
+    { desc: 'Consulting Services', hsn: '9983', qty: 1, rate: 12000, gst: 18 }
+  ];
+  state.details = ['Transport: Own Vehicle', 'Vehicle No: RJ14 AB 1234'];
+  state.meta = { no: nextNo(), date: today(), place: '08-Rajasthan' };
+  state.bank = { holder: 'Sharma Traders Pvt. Ltd.', name: 'State Bank of India', ac: '123456789012',
+    ifsc: 'SBIN0001234', branch: 'Vaishali Nagar', type: 'Current', upi: 'sharma@sbi',
+    meta: { bank: 'State Bank of India', city: 'Jaipur', state: 'Rajasthan', contact: '' } };
+  state.terms = 'Payment within 15 days.\nGoods once sold will not be taken back.';
+  state.notes = 'Thank you for your business!';
+  state.regStatus = 'registered';
+  fillForm();
+  autoTaxFromState();
+  toast('Sample load ho gaya', 'toast-purple');
 }
 
 function clearAll() {
-  if (!confirm('Clear all form data?')) return;
-  $('bName').value = ''; $('bAddr').value = ''; $('bGstin').value = ''; $('bPan').value = ''; $('bUdyam').value = ''; $('bEmail').value = ''; $('bPhone').value = ''; $('bWebsite').value = ''; $('bExtra').value = '';
-  state.business.logo = ''; updateLogoPreview();
-  $('cNameManual').value = ''; $('cAddr').value = ''; $('cGstin').value = ''; $('cEmail').value = ''; $('cPhone').value = '';
-  $('mNo').value = ''; $('mDate').value = ''; $('mPlace').value = '';
-  $('bkHolder').value = ''; $('bkName').value = ''; $('bkAc').value = ''; $('bkIfsc').value = ''; $('bkBranch').value = ''; $('bkUpi').value = '';
-  $('terms').value = ''; $('notes').value = '';
-  state.items = [{ desc:'', hsn:'', qty:1, rate:0, gst:18 }]; state.details = [''];
-  renderItems(); renderDetails(); sync(); showToast('🗑️ Form cleared');
+  if (!confirm('Naya invoice shuru karein? Current invoice pehle se auto-saved hai.')) return;
+  setEditingId(null);
+  state.client = {};
+  state.items = [{ desc:'', hsn:'', qty:1, rate:0, gst:18 }];
+  state.details = [''];
+  state.meta = { no: nextNo(), date: today(), place: '' };
+  state.terms = ''; state.notes = '';
+  state.regStatus = 'registered';
+  state.taxType = 'cgst-sgst';
+  fillForm();
+  toast('Naya invoice shuru ho gaya', 'toast-blue');
 }
-
-function nukeEverything() {
-  if (!confirm('Reset everything including history and profiles? This cannot be undone.')) return;
-  localStorage.clear(); location.reload();
-}
-
-function printAndSave() { window.print(); }
 
 function saveJSON() {
-  const data = { state, profiles, history };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
+  readForm();
+  const payload = { app: 'invoice-generator', version: 2, state, profiles, history: invHistory, clients };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
-  a.href = url; a.download = 'invoice_backup_' + new Date().toISOString().split('T')[0] + '.json'; a.click();
-  URL.revokeObjectURL(url); showToast('💾 Backup downloaded', 'blue');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'invoice-backup-' + today() + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('Backup download ho gaya', 'toast-blue');
 }
 
 function loadJSON(e) {
-  const file = e.target.files[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(ev) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
     try {
-      const data = JSON.parse(ev.target.result);
-      if (data.state) { Object.assign(state, data.state); populateForm(state); renderItems(); renderDetails(); render(); }
-      if (data.profiles) { profiles = data.profiles; renderProfiles(); }
-      if (data.history) { history = data.history; }
-      showToast('✓ Backup restored', 'purple');
-    } catch (err) { showToast('⚠️ Invalid backup file', 'red'); }
+      const d = JSON.parse(r.result);
+      if (d.state) Object.assign(state, d.state);
+      profiles = d.profiles || profiles;
+      invHistory = d.history || invHistory;
+      clients = d.clients || clients;
+      persistAll();
+      fillForm();
+      toast('Backup restore ho gaya');
+    } catch (err) {
+      toast('Invalid backup file', 'toast-red');
+    }
   };
-  reader.readAsText(file); e.target.value = '';
+  r.readAsText(f);
+  e.target.value = '';
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  buildColorGrids(); updateLabels(); updateCustomBadge();
-  const saved = localStorage.getItem('invoiceState');
-  if (saved) { try { Object.assign(state, JSON.parse(saved)); populateForm(state); } catch(e) {} }
-  else { $('ctText').value = state.customText; $('ctPosition').value = state.customTextPosition; $('ctColor').value = state.customTextColor; $('ctSize').value = state.customTextSize; }
-  
-  const savedProfiles = localStorage.getItem('businessProfiles');
-  if (savedProfiles) { try { profiles = JSON.parse(savedProfiles); } catch(e) {} }
-  
-  renderItems(); renderDetails(); renderProfiles(); updateLogoPreview(); updateColorPickerUI(); sync();
-  setTimeout(() => { disableAutofill(); }, 1000);
-});
+function nukeEverything() {
+  if (!confirm('Sab kuch delete ho jayega (profiles, invoices, clients). Pakka?')) return;
+  try { localStorage.clear(); } catch (e) {}
+  location.reload();
+}
 
-function onClientSelect(val) {
-  if (!val) return;
-  const p = profiles.find(x => x.id === val);
-  if (p) {
-    $('cNameManual').value = p.name || ''; $('cAddr').value = p.addr || ''; $('cGstin').value = p.gstin || '';
-    $('cEmail').value = p.email || ''; $('cPhone').value = p.phone || '';
-    onClientGstinInput(p.gstin || ''); sync();
+/* ═══════════ INIT ═══════════ */
+(function init() {
+  profiles = LS.get('inv_profiles', []);
+  invHistory = LS.get('inv_history', []);
+  clients = LS.get('inv_clients', []);
+  const prefs = LS.get('inv_prefs', {});
+  if (prefs.template && VALID_TEMPLATES.includes(prefs.template)) state.template = prefs.template;
+  buildColorGrids();
+  const cur = LS.get('inv_current', null);
+  const draft = cur != null ? invHistory.find(h => h.id === cur) : null;
+  if (draft) {
+    Object.assign(state, deepCopy(draft.data));
+    setEditingId(draft.id);
+  } else {
+    state.meta = { no: nextNo(), date: today(), place: '' };
   }
-}
-
-function onManualClientType(val) { if (val) $('cName').value = ''; sync(); }
+  fillForm();
+})();
 </script>
 </body>
 </html>
