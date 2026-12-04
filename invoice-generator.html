@@ -104,6 +104,7 @@
   .theme-preview-bar .tp-info { font-size: 11px; color: #475569; line-height: 1.3; }
   .theme-preview-bar .tp-info strong { color: #0f172a; font-weight: 700; }
 
+  main { padding: 24px 16px; }
   .invoice-a4 { background: #fff; width: 210mm; min-height: 297mm; padding: 10mm 12mm; font-size: 11px; color: var(--text, #0f172a); box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin: 0 auto; position: relative; overflow: hidden; display: flex; flex-direction: column; }
   @media (max-width: 1024px) { .invoice-a4 { width: 100%; min-height: auto; padding: 16px; display: block; } }
 
@@ -350,7 +351,7 @@
   .gst-detail-hsn td, .gst-detail-hsn th, .gst-lite-hsn-table td, .gst-lite-hsn-table th { white-space: nowrap; }
 
   @media print {
-    @page { size: A4 portrait; margin: 0; }
+    @page { size: A4 portrait; margin: 8mm; }
     html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
     html, body, #invoicePreview, #invoicePreview * {
       -webkit-print-color-adjust: exact !important;
@@ -359,7 +360,7 @@
     .app-bar, .toolbar, aside, .toast { display: none !important; }
     .layout { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; gap: 0 !important; }
     main { display: block !important; padding: 0 !important; margin: 0 !important; }
-    #invoicePreview { width: 210mm !important; min-height: 297mm !important; height: auto !important; margin: 0 !important; box-shadow: none !important; overflow: visible !important; }
+    #invoicePreview { width: 194mm !important; min-height: 281mm !important; height: auto !important; margin: 0 !important; box-shadow: none !important; overflow: visible !important; }
     .inv-table tr, .gst-detail-hsn tr, .gst-lite-hsn-table tr,
     .words-box, .totals-wrap, .footer-grid, .sign-area { page-break-inside: avoid; break-inside: avoid; }
     .custom-text-top, .custom-text-middle { page-break-after: avoid; break-after: avoid; }
@@ -456,35 +457,6 @@
         <div class="field" style="margin-top:14px;">
           <label>Custom Color</label>
           <input type="color" id="ctAccentColor" value="#1e3a8a" oninput="applyCustomAccent(this.value)">
-        </div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head" onclick="togglePanel(this, 'customBody')">
-        <div style="display:flex;align-items:center;">🕉️ Custom Header Text <span class="history-badge saffron" id="customBadge">ON</span></div>
-        <span>▼</span>
-      </div>
-      <div class="panel-body" id="customBody">
-        <div class="field"><label>Custom Text</label><input id="ctText" placeholder="।। जय श्री श्याम ।।" autocomplete="off" oninput="sync()"></div>
-        <div class="field"><label>Position</label>
-          <select id="ctPosition" onchange="sync()">
-            <option value="top">Top</option>
-            <option value="middle">Middle</option>
-            <option value="both">Top + Middle</option>
-            <option value="off">Off</option>
-          </select>
-        </div>
-        <div class="grid2">
-          <div class="field"><label>Color</label><input type="color" id="ctColor" value="#d97706" oninput="sync()"></div>
-          <div class="field"><label>Size</label>
-            <select id="ctSize" onchange="sync()">
-              <option value="14px">Small</option>
-              <option value="18px" selected>Medium</option>
-              <option value="22px">Large</option>
-              <option value="26px">X-Large</option>
-            </select>
-          </div>
         </div>
       </div>
     </div>
@@ -941,10 +913,6 @@ function readForm() {
   });
   state.terms = $('terms').value;
   state.notes = $('notes').value;
-  state.customText = $('ctText').value;
-  state.customTextPosition = $('ctPosition').value;
-  state.customTextColor = $('ctColor').value;
-  state.customTextSize = $('ctSize').value;
   state.regStatus = $('regStatus').value;
 }
 
@@ -970,8 +938,6 @@ function fillForm() {
   $('bkUpi').value = k.upi || '';
 
   $('terms').value = s.terms || ''; $('notes').value = s.notes || '';
-  $('ctText').value = s.customText; $('ctPosition').value = s.customTextPosition;
-  $('ctColor').value = s.customTextColor; $('ctSize').value = s.customTextSize;
   $('ctAccentColor').value = s.accentColor || DEFAULT_ACCENT[s.template] || '#1e3a8a';
 
   $('regStatus').value = s.regStatus; $('taxType').value = s.taxType;
@@ -1308,6 +1274,7 @@ function signBlock() {
 }
 
 function customText(pos) {
+  return ''; // Custom header text feature removed
   const p = state.customTextPosition;
   if (!state.customText || p === 'off') return '';
   const ok = pos === 'top' ? (p === 'top' || p === 'both') : (p === 'middle' || p === 'both');
