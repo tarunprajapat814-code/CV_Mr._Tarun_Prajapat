@@ -455,7 +455,7 @@
   }
 
   @media print {
-    @page { size: A4 portrait; margin: 0; }
+    @page { size: A4 portrait; margin: 12mm 14mm; }
     html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
     html, body, #invoicePreview, #invoicePreview * {
       -webkit-print-color-adjust: exact !important;
@@ -464,9 +464,8 @@
     .app-bar, .toolbar, aside, .print-warning, .toast { display: none !important; }
     .layout { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; gap: 0 !important; }
     main { display: block !important; padding: 0 !important; margin: 0 !important; }
-    #invoicePreview { width: 210mm !important; min-height: 297mm !important; height: auto !important; margin: 0 !important; box-shadow: none !important; overflow: visible !important; }
-    #invoicePreview.tpl-modern, #invoicePreview.tpl-premium-hsn { padding: 10mm 12mm !important; }
-    #invoicePreview.tpl-modern .inv-wrap { margin: 0 !important; height: 100% !important; min-height: calc(297mm - 20mm) !important; }
+    #invoicePreview { width: 100% !important; min-height: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; overflow: visible !important; }
+    #invoicePreview.tpl-modern .inv-wrap { margin: 0 !important; height: auto !important; min-height: 0 !important; }
     .inv-table tr, .gst-detail-hsn tr, .gst-lite-hsn-table tr,
     .words-box, .totals-wrap, .footer-grid, .sign-area,
     .rate-summary-title, .inv-extra-box { page-break-inside: avoid; break-inside: avoid; }
@@ -514,6 +513,7 @@
 </div>
 
 <div class="toolbar no-print">
+  <button class="btn btn-success" onclick="newInvoice()">➕ New Invoice</button>
   <button class="btn btn-primary" onclick="loadSample()">⚡ Load Sample</button>
   <button class="btn btn-success" onclick="printAndSave()">📄 Print / Save PDF</button>
   <button class="btn btn-outline" onclick="saveJSON()">💾 Full Backup</button>
@@ -521,6 +521,7 @@
   <input type="file" id="loadFile" accept=".json" style="display:none" onchange="loadJSON(event)">
   <button class="btn btn-ghost" onclick="clearAll()">🗑️ Clear Form</button>
   <button class="btn btn-ghost" style="color:#dc2626;" onclick="nukeEverything()">💥 Reset Everything</button>
+  <span id="autosaveStatus" style="font-size:12px;color:#059669;font-weight:600;align-self:center;">● Auto-save on</span>
 </div>
 
 <div class="print-warning" id="printWarning">⚠️ Auto-scaling to fit page</div>
@@ -576,34 +577,6 @@
       </div>
     </div>
 
-    <div class="panel" id="customPanel">
-      <div class="panel-head" onclick="togglePanel(this, 'customBody')">
-        <div style="display:flex;align-items:center;">🕉️ Custom Header Text <span class="history-badge saffron" id="customBadge">ON</span></div>
-        <span>▼</span>
-      </div>
-      <div class="panel-body" id="customBody">
-        <div class="field"><label>Custom Text</label><input id="ctText" placeholder="।। जय श्री श्याम ।।" autocomplete="off" oninput="sync()"></div>
-        <div class="field"><label>Position</label>
-          <select id="ctPosition" onchange="sync()">
-            <option value="top">Top</option>
-            <option value="middle">Middle</option>
-            <option value="both">Top + Middle</option>
-            <option value="off">Off</option>
-          </select>
-        </div>
-        <div class="grid2">
-          <div class="field"><label>Color</label><input type="color" id="ctColor" value="#d97706" oninput="sync()"></div>
-          <div class="field"><label>Size</label>
-            <select id="ctSize" onchange="sync()">
-              <option value="14px">Small</option>
-              <option value="18px" selected>Medium</option>
-              <option value="22px">Large</option>
-              <option value="26px">X-Large</option>
-            </select>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <div class="panel">
       <div class="panel-head" onclick="togglePanel(this, 'bizBody')">🏢 Your Business <span>▼</span></div>
@@ -824,7 +797,7 @@ const state = {
   docType: 'Tax Invoice', template: 'classic', taxType: 'cgst-sgst', regStatus: 'registered',
   items: [{ desc:'', hsn:'', qty:1, rate:0, gst:18 }], details: [''],
   business: {}, client: {}, meta: {}, bank: {}, terms:'', notes:'',
-  customText: '।। जय श्री श्याम ।।', customTextPosition: 'top',
+  customText: '', customTextPosition: 'off',
   customTextColor: '#d97706', customTextSize: '18px',
   accentColor: ''
 };
@@ -1499,8 +1472,6 @@ function sync() {
     branch: $('bkBranch').value, type: $('bkType').value, upi: $('bkUpi').value
   };
   state.terms = $('terms').value; state.notes = $('notes').value; state.taxType = $('taxType').value;
-  state.customText = $('ctText').value; state.customTextPosition = $('ctPosition').value;
-  state.customTextColor = $('ctColor').value; state.customTextSize = $('ctSize').value;
   try {
     localStorage.setItem('invoiceState', JSON.stringify(state));
   } catch (e) {
@@ -1508,6 +1479,7 @@ function sync() {
     try { localStorage.setItem('invoiceState', JSON.stringify(light)); } catch (e2) {}
   }
   updateCustomBadge(); render();
+  scheduleAutosave();
 }
 
 function populateForm(s) {
@@ -1548,17 +1520,9 @@ function populateForm(s) {
   
   $('templateSelect').value = state.template;
   $('docTypeSelect').value = state.docType;
-  $('ctText').value = s.customText !== undefined ? s.customText : '।। जय श्री श्याम ।।';
-  $('ctPosition').value = s.customTextPosition || 'top';
-  $('ctColor').value = s.customTextColor || '#d97706';
-  $('ctSize').value = s.customTextSize || '18px';
   if (state.accentColor) {
     const ac = $('ctAccentColor'); if (ac) ac.value = state.accentColor;
   }
-  state.customText = $('ctText').value;
-  state.customTextPosition = $('ctPosition').value;
-  state.customTextColor = $('ctColor').value;
-  state.customTextSize = $('ctSize').value;
 
   updateLabels(); updateCustomBadge(); updateColorPickerUI();
   handleRegStatus();
@@ -2291,6 +2255,7 @@ function clearAll() {
   $('bkHolder').value = ''; $('bkName').value = ''; $('bkAc').value = ''; $('bkIfsc').value = ''; $('bkBranch').value = ''; $('bkUpi').value = '';
   $('terms').value = ''; $('notes').value = '';
   state.items = [{ desc:'', hsn:'', qty:1, rate:0, gst:18 }]; state.details = [''];
+  state.id = newInvoiceId();
   renderItems(); renderDetails(); sync(); showToast('🗑️ Form cleared');
 }
 
@@ -2318,34 +2283,178 @@ function loadJSON(e) {
       const data = JSON.parse(ev.target.result);
       if (data.state) { Object.assign(state, data.state); populateForm(state); renderItems(); renderDetails(); render(); }
       if (data.profiles) { profiles = data.profiles; renderProfiles(); }
-      if (data.history) { history = data.history; }
+      if (data.history) { history = data.history; persistStore(); renderHistory(); renderParties(); }
       showToast('✓ Backup restored', 'purple');
     } catch (err) { showToast('⚠️ Invalid backup file', 'red'); }
   };
   reader.readAsText(file); e.target.value = '';
 }
 
+/* ===== AUTOSAVE + SAVED INVOICES + SAVED PARTIES ===== */
+const AUTOSAVE_KEY = 'invoiceHistoryV1';
+let partyList = [];
+let autosaveTimer = null;
+
+function loadStore() {
+  try { const h = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || '[]'); history = Array.isArray(h) ? h : []; }
+  catch (e) { history = []; }
+}
+function persistStore() {
+  try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(history)); }
+  catch (e) { showToast('⚠️ Storage full — purane invoices delete karo ya backup lo', 'red'); }
+}
+function newInvoiceId() { return 'inv_' + Date.now() + '_' + Math.floor(Math.random() * 100000); }
+function ensureInvoiceId() { if (!state.id) state.id = newInvoiceId(); return state.id; }
+function sortedHistory() {
+  return history.slice().sort((a, b) => String(b.savedAt || '').localeCompare(String(a.savedAt || '')));
+}
+function hasInvoiceContent() {
+  const c = state.client || {};
+  return !!((c.name || '').trim() || (state.meta && state.meta.no) || state.items.some(it => it.desc || num(it.rate)));
+}
+
+function scheduleAutosave() {
+  if (autosaveTimer) clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(autosaveNow, 500);
+}
+
+function autosaveNow() {
+  if (!hasInvoiceContent()) return;
+  ensureInvoiceId();
+  try { localStorage.setItem('invoiceState', JSON.stringify(state)); } catch (e) {}
+  const snap = JSON.parse(JSON.stringify(state));
+  snap.business = Object.assign({}, snap.business, { logo: '' });
+  const t = calcTotals();
+  const entry = {
+    id: state.id,
+    savedAt: new Date().toISOString(),
+    docType: state.docType,
+    no: state.meta.no || '',
+    date: state.meta.date || '',
+    client: Object.assign({}, state.client),
+    clientName: (state.client.name || '').trim(),
+    amount: t.rounded,
+    data: snap
+  };
+  const idx = history.findIndex(h => h.id === state.id);
+  if (idx >= 0) history[idx] = entry; else history.push(entry);
+  if (history.length > 300) history = sortedHistory().slice(0, 300);
+  persistStore();
+  renderParties();
+  renderHistory();
+  const el = $('autosaveStatus');
+  if (el) el.textContent = '✓ Auto-saved ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+}
+
+function getParties() {
+  const seen = new Set(); const out = [];
+  sortedHistory().forEach(h => {
+    const c = h.client || {};
+    const name = (c.name || '').trim();
+    if (!name) return;
+    const gstin = (c.gstin || '').trim().toUpperCase();
+    const key = name.toLowerCase() + '|' + gstin;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push({ name: name, gstin: gstin, addr: c.addr || '', email: c.email || '', phone: c.phone || '' });
+  });
+  return out;
+}
+
+function renderParties() {
+  const sel = $('cName'); if (!sel) return;
+  const ps = getParties();
+  const sig = JSON.stringify(ps);
+  if (sig === renderParties._sig) return;
+  renderParties._sig = sig;
+  partyList = ps;
+  sel.innerHTML = '<option value="">-- Saved Party select karo (ya neeche type karo) --</option>' +
+    ps.map((p, i) => '<option value="' + i + '">' + esc(p.name) + (p.gstin ? ' · ' + esc(p.gstin) : '') + '</option>').join('');
+}
+
+function renderHistory() {
+  const list = $('historyList'), count = $('historyCount');
+  if (!list) return;
+  if (count) count.textContent = history.length;
+  if (!history.length) {
+    list.innerHTML = '<div class="history-empty"><div class="history-empty-icon">📚</div><div>Abhi koi invoice save nahi hua. Likhte hi auto-save hoga.</div></div>';
+    return;
+  }
+  list.innerHTML = sortedHistory().map(h => {
+    const id = String(h.id).replace(/[^a-zA-Z0-9_-]/g, '');
+    return '<div class="history-item' + (h.id === state.id ? ' selected' : '') + '" role="button" tabindex="0" onclick="loadHistory(\'' + id + '\')">' +
+      '<div class="hi-top"><span class="hi-no">' + esc(h.no || 'No. nahi') + '</span><span class="hi-date">' + fmtDate(h.date) + '</span></div>' +
+      '<div class="hi-client">' + esc(h.clientName || 'Party nahi') + ' · ' + esc(h.docType) + '</div>' +
+      '<div class="hi-bottom"><span class="hi-amount">' + fmt(h.amount) + '</span>' +
+      '<div class="hi-actions"><button class="hi-del" onclick="event.stopPropagation(); deleteHistory(\'' + id + '\')" title="Delete">🗑️</button></div></div>' +
+      '</div>';
+  }).join('');
+}
+
+function loadHistory(id) {
+  const h = history.find(x => x.id === id); if (!h) return;
+  const data = JSON.parse(JSON.stringify(h.data));
+  data.business = Object.assign({}, data.business || {}, { logo: (state.business && state.business.logo) || '' });
+  Object.assign(state, data);
+  populateForm(state);
+  renderItems(); renderDetails();
+  sync();
+  renderHistory();
+  showToast('📂 Invoice load ho gaya', 'purple');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function deleteHistory(id) {
+  const h = history.find(x => x.id === id); if (!h) return;
+  if (!confirm('Ye invoice delete karna hai?')) return;
+  history = history.filter(x => x.id !== id);
+  persistStore();
+  if (state.id === id) { newInvoice(); }
+  renderParties();
+  renderHistory();
+  showToast('🗑️ Deleted');
+}
+
+function newInvoice() {
+  state.id = newInvoiceId();
+  state.items = [{ desc: '', hsn: '', umo: '', qty: 1, rate: 0, gst: 18 }];
+  state.details = [''];
+  ['cNameManual', 'cAddr', 'cGstin', 'cEmail', 'cPhone', 'mNo', 'mPlace'].forEach(k => { $(k).value = ''; });
+  $('cName').value = '';
+  $('mDate').value = new Date().toISOString().split('T')[0];
+  renderItems(); renderDetails();
+  handleRegStatus();
+  updateClientStateHint(); updatePlaceOfSupplyHint();
+  renderHistory();
+  showToast('➕ Naya invoice shuru — business aur bank same hai', 'blue');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   buildColorGrids(); updateLabels(); updateCustomBadge();
   const saved = localStorage.getItem('invoiceState');
   if (saved) { try { Object.assign(state, JSON.parse(saved)); populateForm(state); } catch(e) {} }
-  else { $('ctText').value = state.customText; $('ctPosition').value = state.customTextPosition; $('ctColor').value = state.customTextColor; $('ctSize').value = state.customTextSize; }
   
   const savedProfiles = localStorage.getItem('businessProfiles');
   if (savedProfiles) { try { profiles = JSON.parse(savedProfiles); } catch(e) {} }
   
+  state.customText = ''; state.customTextPosition = 'off';
+  loadStore(); renderParties(); renderHistory();
   renderItems(); renderDetails(); renderProfiles(); updateLogoPreview(); updateColorPickerUI(); sync();
   setTimeout(() => { disableAutofill(); }, 1000);
 });
 
 function onClientSelect(val) {
-  if (!val) return;
-  const p = profiles.find(x => x.id === val);
-  if (p) {
-    $('cNameManual').value = p.name || ''; $('cAddr').value = p.addr || ''; $('cGstin').value = p.gstin || '';
-    $('cEmail').value = p.email || ''; $('cPhone').value = p.phone || '';
-    onClientGstinInput(p.gstin || ''); sync();
-  }
+  if (val === '' || val == null) return;
+  const p = partyList[Number(val)];
+  if (!p) return;
+  $('cNameManual').value = p.name || '';
+  $('cAddr').value = p.addr || '';
+  $('cEmail').value = p.email || '';
+  $('cPhone').value = p.phone || '';
+  $('cGstin').value = p.gstin || '';
+  if (!p.gstin) $('mPlace').value = '';
+  onClientGstinInput(p.gstin || '');
+  sync();
 }
 
 function onManualClientType(val) { if (val) $('cName').value = ''; sync(); }
