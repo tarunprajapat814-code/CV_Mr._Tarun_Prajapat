@@ -2276,7 +2276,26 @@ function nukeEverything() {
   localStorage.clear(); location.reload();
 }
 
-function printAndSave() { window.print(); }
+function safeFileName(s) {
+  return String(s || '').replace(/[\/\\:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim();
+}
+function pdfFileName() {
+  const no = safeFileName(state.meta.no) || 'Invoice';
+  const tpl = TEMPLATE_NAMES[state.template] || state.template;
+  const biz = safeFileName(state.business.name) || 'Business';
+  let d;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(state.meta.date || '');
+  if (m) d = m[3] + '-' + m[2] + '-' + m[1];
+  else d = new Date().toLocaleDateString('en-GB').replace(/\//g, '-');
+  return [no, tpl, biz, d].join('_');
+}
+function printAndSave() {
+  const orig = document.title;
+  document.title = pdfFileName();
+  const restore = () => { document.title = orig; window.removeEventListener('afterprint', restore); };
+  window.addEventListener('afterprint', restore);
+  window.print();
+}
 
 function saveJSON() {
   const data = { state, profiles, history };
