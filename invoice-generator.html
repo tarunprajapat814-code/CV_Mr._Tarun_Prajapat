@@ -365,7 +365,29 @@
   .gl-sign { text-align: right; font-size: 8.5px; font-weight: 700; min-width: 180px; }
   .gl-sign-space { height: 30px; }
   .gl-sign-line { border-top: 1px solid #0f172a; padding-top: 3px; display: inline-block; }
-  .gl-gen { text-align: center; font-size: 7.5px; color: #94a3b8; font-style: italic; margin-top: 14px; }
+  .gl-gen { display: none; }
+  .tpl-gst-lite { min-height: 297mm; }
+  .gl-biz-name { font-size: 24px; line-height: 1.15; margin-bottom: 6px; }
+  .gl-title-main { font-size: 32px; letter-spacing: 1px; }
+  .gl-sub { font-size: 9px; letter-spacing: 1.6px; }
+  .gl-origin { font-size: 9px; }
+  .gl-biz-info { font-size: 10px; line-height: 1.7; }
+  .gl-addr, .gl-kv, .gl-tot, .gl-words, .gl-foot, .gl-sign { font-size: 10px; }
+  .gl-inv-title { font-size: 14px; }
+  .gl-lbl { font-size: 9px; }
+  .gl-name { font-size: 13px; }
+  .gl-grand { font-size: 16px; }
+  .gl-sec { font-size: 11px; }
+  .gl-words strong, .gl-bank-title { font-size: 9px; }
+  .tpl-gst-lite .cp-table { font-size: 10px; }
+  .tpl-gst-lite .cp-table th { font-size: 8.5px; padding: 7px 5px; }
+  .tpl-gst-lite .cp-table td { padding: 7px 6px; }
+  .gl-head { padding-bottom: 14px; border-bottom: 1.5px solid var(--accent); }
+  .gl-mid { margin: 20px 0 16px; }
+  .gl-two { margin-top: 16px; }
+  .gl-words { padding: 10px 12px; margin-top: 16px; }
+  .gl-foot { margin-top: auto; padding-top: 16px; }
+  @media print { #invoicePreview.tpl-gst-lite { min-height: 273mm !important; } }
   .tpl-gst-lite .inv-header { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--accent); display: flex; justify-content: space-between; align-items: flex-start; }
   .tpl-gst-lite .inv-h1 { font-size: 26px; color: var(--accent); letter-spacing: 3px; font-weight: 700; }
   .tpl-gst-lite .inv-biz-name { font-size: 20px; color: var(--accent); }
