@@ -370,6 +370,9 @@
   .tpl-gst-lite > .cp-table { border-collapse: separate; border-spacing: 0; border-radius: 8px; overflow: hidden; }
   .tpl-gst-lite > .cp-table th { background: var(--accent); color: #fff; font-weight: 700; font-size: 9px; letter-spacing: 0.3px; padding: 10px 6px; vertical-align: middle; line-height: 1.3; }
   .tpl-gst-lite > .cp-table td { border-bottom: 1px solid #e2e8f0; }
+  .gl-gst { width: 28%; }
+  .gl-gstin { font-size: 12px; font-weight: 800; color: #0f172a; word-break: break-all; margin-bottom: 4px; }
+  .gl-state { font-size: 10px; font-weight: 700; color: var(--accent); line-height: 1.5; }
   .gl-biz-name { font-size: 19px; line-height: 1.15; margin-bottom: 6px; }
   .gl-title-main { font-size: 26px; letter-spacing: 1px; }
   .gl-sub { font-size: 9px; letter-spacing: 1.6px; }
@@ -1748,6 +1751,7 @@ function buildGstLiteHTML() {
   const isIGST = s.taxType === 'igst';
   const isNone = s.taxType === 'none';
   const detailLines = (s.details || []).filter(d => d && d.trim());
+  const gstInfo = getStateFromGSTIN(cli.gstin);
 
   const hsnRows = Object.values(t.hsnSummary).map(d => {
     const tax = d.cgst + d.sgst + d.igst;
@@ -1784,7 +1788,11 @@ function buildGstLiteHTML() {
         <div class="gl-lbl">Bill To</div>
         <div class="gl-name">${esc(cli.name) || 'Client Name'}</div>
         ${cli.addr ? `<div class="gl-addr">${esc(cli.addr).replace(/\n/g, '<br>')}</div>` : ''}
-        ${cli.gstin ? `<div class="gl-addr">GSTIN: ${esc(cli.gstin)}</div>` : ''}
+      </div>
+      <div class="gl-gst">
+        <div class="gl-lbl">GSTIN</div>
+        ${cli.gstin ? `<div class="gl-gstin">${esc(cli.gstin)}</div>` : '<div class="gl-addr">—</div>'}
+        ${gstInfo ? `<div class="gl-state">State: ${gstInfo.name}</div><div class="gl-state">State Code: ${gstInfo.code}</div>` : ''}
       </div>
       <div class="gl-inv">
         <div class="gl-inv-title">Invoice Details</div>
