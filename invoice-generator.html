@@ -326,6 +326,46 @@
   .gst-detail-hsn tr.total-row { background: var(--accent-soft); font-weight: 800; }
   
   .tpl-gst-lite { padding: 12mm 14mm; }
+  .tpl-gst-lite { --accent: #0b5d8f; --accent-soft: #e6f1f8; --accent-text: #fff; --line: #dbe3ea; padding: 10mm 12mm; font-size: 10px; color: #0f172a; }
+  .gl-origin { text-align: right; font-size: 7.5px; letter-spacing: 1.5px; color: #64748b; font-weight: 600; margin-bottom: 6px; }
+  .gl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .gl-biz { flex: 1; }
+  .gl-biz .inv-logo-img { max-height: 50px; max-width: 120px; margin-bottom: 6px; }
+  .gl-biz-name { font-size: 15px; font-weight: 800; color: var(--accent); margin-bottom: 3px; }
+  .gl-biz-info { font-size: 8.5px; color: #334155; line-height: 1.55; }
+  .gl-biz-info .biz-line strong { color: #0f172a; }
+  .gl-biz-info .sep { color: #cbd5e1; margin: 0 4px; }
+  .gl-title { text-align: right; }
+  .gl-title-main { font-size: 22px; font-weight: 800; color: var(--accent); letter-spacing: 1px; line-height: 1.1; }
+  .gl-sub { font-size: 7.5px; letter-spacing: 1.2px; color: #64748b; font-weight: 700; margin-top: 3px; text-transform: uppercase; }
+  .gl-mid { display: flex; justify-content: space-between; gap: 16px; margin: 14px 0 12px; }
+  .gl-bill { flex: 1.2; }
+  .gl-lbl { font-size: 7.5px; letter-spacing: 1.2px; color: #64748b; font-weight: 700; margin-bottom: 3px; text-transform: uppercase; }
+  .gl-name { font-size: 11px; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
+  .gl-addr { font-size: 8.5px; color: #475569; line-height: 1.5; }
+  .gl-inv { width: 44%; }
+  .gl-inv-title { font-size: 11px; font-weight: 800; text-align: right; margin-bottom: 5px; }
+  .gl-kv { display: flex; justify-content: flex-end; gap: 8px; font-size: 8.5px; padding: 1px 0; }
+  .gl-kv span { color: #64748b; }
+  .gl-kv b { color: #0f172a; min-width: 110px; text-align: right; }
+  .gl-two { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-top: 12px; align-items: start; }
+  .gl-sec { font-size: 9px; font-weight: 800; color: var(--accent); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .gl-hsn th { background: var(--accent-soft); color: var(--accent); border-bottom: 1.5px solid var(--accent); }
+  .gl-hsn td { border-bottom: 1px solid #e2e8f0; }
+  .gl-hsn .gl-total td { background: var(--accent-soft); font-weight: 800; color: var(--accent); border-bottom: none; }
+  .gl-tot { display: flex; justify-content: space-between; padding: 4px 2px; font-size: 8.5px; border-bottom: 1px solid #f1f5f9; color: #334155; }
+  .gl-tot b { color: #0f172a; }
+  .gl-grand { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--accent); margin-top: 4px; padding: 6px 2px 0; font-size: 12px; font-weight: 800; color: var(--accent); }
+  .gl-words { background: var(--accent-soft); padding: 7px 10px; border-radius: 3px; font-size: 8.5px; margin-top: 12px; color: #0f172a; }
+  .gl-words strong { color: var(--accent); font-size: 7.5px; letter-spacing: 0.4px; text-transform: uppercase; }
+  .gl-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; gap: 16px; font-size: 8.5px; }
+  .gl-bank-title { font-size: 7.5px; font-weight: 800; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .gl-bank div { line-height: 1.6; color: #334155; }
+  .gl-bank strong { color: #0f172a; }
+  .gl-sign { text-align: right; font-size: 8.5px; font-weight: 700; min-width: 180px; }
+  .gl-sign-space { height: 30px; }
+  .gl-sign-line { border-top: 1px solid #0f172a; padding-top: 3px; display: inline-block; }
+  .gl-gen { text-align: center; font-size: 7.5px; color: #94a3b8; font-style: italic; margin-top: 14px; }
   .tpl-gst-lite .inv-header { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--accent); display: flex; justify-content: space-between; align-items: flex-start; }
   .tpl-gst-lite .inv-h1 { font-size: 26px; color: var(--accent); letter-spacing: 3px; font-weight: 700; }
   .tpl-gst-lite .inv-biz-name { font-size: 20px; color: var(--accent); }
@@ -1671,6 +1711,116 @@ function buildCommonBlocks(s, t) {
   return { itemRows, taxRows, hsnHead, hsnRows: s.template === 'gst' ? hsnRows + hsnTotalRow : hsnRows };
 }
 
+function buildGstLiteHTML() {
+  const s = state;
+  const t = calcTotals();
+  const labels = getLabels(s.docType);
+  const isOriginal = ['Tax Invoice', 'Credit Note', 'Debit Note'].includes(s.docType);
+  const common = buildCommonBlocks(s, t);
+  const biz = s.business || {};
+  const cli = s.client || {};
+  const bk = s.bank || {};
+  const isIGST = s.taxType === 'igst';
+  const isNone = s.taxType === 'none';
+  const detailLines = (s.details || []).filter(d => d && d.trim());
+
+  const hsnRows = Object.values(t.hsnSummary).map(d => {
+    const tax = d.cgst + d.sgst + d.igst;
+    return '<tr><td>' + esc(d.hsn) + '</td><td class="r">' + fmt(d.taxable) + '</td><td class="c">' + (isNone ? '—' : d.rate + '%') + '</td><td class="r">' + fmt(tax) + '</td><td class="r">' + fmt(d.total) + '</td></tr>';
+  }).join('');
+  const hsnTotal = '<tr class="gl-total"><td>TOTAL</td><td class="r">' + fmt(t.taxable) + '</td><td class="c">---</td><td class="r">' + fmt(t.totalTax) + '</td><td class="r">' + fmt(t.taxable + t.totalTax) + '</td></tr>';
+
+  let taxRows = '';
+  if (isIGST) taxRows = '<div class="gl-tot"><span>IGST</span><b>' + fmt(t.totalTax) + '</b></div>';
+  else if (!isNone) taxRows = '<div class="gl-tot"><span>CGST</span><b>' + fmt(t.totalTax / 2) + '</b></div><div class="gl-tot"><span>SGST</span><b>' + fmt(t.totalTax / 2) + '</b></div>';
+  const roundRow = t.roundOff !== 0 ? '<div class="gl-tot"><span>Round Off</span><b>' + (t.roundOff > 0 ? '+' : '') + fmt(t.roundOff) + '</b></div>' : '';
+
+  const bankRows = [
+    ['A/C Holder', bk.holder], ['Bank', bk.name], ['A/C No.', bk.ac], ['IFSC', bk.ifsc],
+    ['Branch', bk.branch], ['Type', bk.type], ['UPI', bk.upi]
+  ].filter(r => r[1]).map(r => '<div><strong>' + r[0] + ':</strong> ' + esc(r[1]) + '</div>').join('');
+
+  return `
+    ${isOriginal ? '<div class="gl-origin">ORIGINAL FOR RECIPIENT</div>' : ''}
+    <div class="gl-head">
+      <div class="gl-biz">
+        ${getLogoHTML('normal')}
+        <div class="gl-biz-name">${esc(biz.name) || 'Business Name'}</div>
+        <div class="gl-biz-info">${buildBizInfoHTML(biz)}</div>
+      </div>
+      <div class="gl-title">
+        <div class="gl-title-main">${labels.title}</div>
+        <div class="gl-sub">GST Summary Enclosed</div>
+      </div>
+    </div>
+
+    <div class="gl-mid">
+      <div class="gl-bill">
+        <div class="gl-lbl">Bill To</div>
+        <div class="gl-name">${esc(cli.name) || 'Client Name'}</div>
+        ${cli.addr ? `<div class="gl-addr">${esc(cli.addr).replace(/\n/g, '<br>')}</div>` : ''}
+        ${cli.gstin ? `<div class="gl-addr">GSTIN: ${esc(cli.gstin)}</div>` : ''}
+      </div>
+      <div class="gl-inv">
+        <div class="gl-inv-title">Invoice Details</div>
+        <div class="gl-kv"><span>${labels.noLabel}:</span><b>${esc(s.meta.no) || '—'}</b></div>
+        <div class="gl-kv"><span>Date:</span><b>${fmtDate(s.meta.date)}</b></div>
+        ${detailLines.map(d => `<div class="gl-kv"><span></span><b>${esc(d)}</b></div>`).join('')}
+        ${s.meta.place ? `<div class="gl-kv"><span>Place of Supply:</span><b>${esc(s.meta.place)}</b></div>` : ''}
+      </div>
+    </div>
+
+    <table class="cp-table">
+      <thead>
+        <tr>
+          <th class="c" style="width: 5%;">SR. NO.</th>
+          <th style="width: 28%;">DESCRIPTION OF GOODS/SERVICE</th>
+          <th class="c" style="width: 11%;">HSN/SAC CODE</th>
+          <th class="c" style="width: 9%;">QUANTITY</th>
+          <th class="r" style="width: 10%;">RATE</th>
+          <th class="c" style="width: 6%;">GST%</th>
+          <th class="r" style="width: 11%;">TAXABLE AMOUNT</th>
+          <th class="r" style="width: 9%;">TOTAL TAX</th>
+          <th class="r" style="width: 11%;">TOTAL AMOUNT</th>
+        </tr>
+      </thead>
+      <tbody>${common.itemRows}</tbody>
+    </table>
+
+    <div class="gl-two">
+      <div>
+        <div class="gl-sec">HSN Summary</div>
+        <table class="cp-table gl-hsn">
+          <thead><tr><th>HSN/SAC</th><th class="r">TAXABLE</th><th class="c">GST%</th><th class="r">TAX</th><th class="r">TOTAL</th></tr></thead>
+          <tbody>${hsnRows}${hsnTotal}</tbody>
+        </table>
+      </div>
+      <div>
+        <div class="gl-tot"><span>Subtotal</span><b>${fmt(t.subtotal)}</b></div>
+        <div class="gl-tot"><span>Taxable Value</span><b>${fmt(t.taxable)}</b></div>
+        ${taxRows}
+        ${roundRow}
+        <div class="gl-grand"><span>Grand Total</span><span>${fmt(t.rounded)}</span></div>
+      </div>
+    </div>
+
+    <div class="gl-words"><strong>Amount in Words:</strong> ${numToWords(t.rounded)}</div>
+
+    <div class="gl-foot">
+      <div class="gl-bank">
+        ${bankRows ? `<div class="gl-bank-title">Payment Details</div>${bankRows}` : ''}
+        ${s.terms ? `<div style="margin-top:6px;"><strong>Terms:</strong> ${esc(s.terms).replace(/\n/g, '<br>')}</div>` : ''}
+        ${s.notes ? `<div><strong>Notes:</strong> ${esc(s.notes)}</div>` : ''}
+      </div>
+      <div class="gl-sign">
+        <div>For ${esc(biz.name || '')}</div>
+        <div class="gl-sign-space"></div>
+        <div class="gl-sign-line">Authorized Signatory</div>
+      </div>
+    </div>
+  `;
+}
+
 function buildCompactHTML() {
   const s = state;
   const t = calcTotals();
@@ -2113,6 +2263,8 @@ function render() {
       ${summaryBlock}${footerHTML}
     `;
   } else if (state.template === 'gst-lite') {
+    html = buildGstLiteHTML();
+  } else if (state.template === 'gst-lite-legacy') {
     html = `
       ${cText.top}
       <div class="inv-header">
