@@ -1822,7 +1822,7 @@ function buildGstLiteHTML() {
 
     <div class="gl-two">
       <div>
-        <div class="gl-sec">HSN Summary</div>
+        <div class="gl-sec">📋 HSN Summary</div>
         <table class="cp-table gl-hsn">
           <thead><tr><th>HSN/SAC</th><th class="r">TAXABLE</th><th class="c">GST%</th><th class="r">TAX</th><th class="r">TOTAL</th></tr></thead>
           <tbody>${hsnRows}${hsnTotal}</tbody>
@@ -2129,7 +2129,7 @@ function render() {
   const tableHeadersHTML = isGst ? tableHeadersGst : tableHeadersOrig;
 
   const hsnSummaryHTML = `
-    <div class="rate-summary-title" style="margin-top:15px; margin-bottom: 6px;">HSN SUMMARY</div>
+    <div class="rate-summary-title" style="margin-top:15px; margin-bottom: 6px;">📋 HSN SUMMARY</div>
     <table class="gst-lite-hsn-table">
       <thead><tr>${common.hsnHead}</tr></thead>
       <tbody>${common.hsnRows}</tbody>
